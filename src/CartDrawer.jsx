@@ -7,6 +7,7 @@ export default function CartDrawer({
   onClose,
   onChangeQty,
   onRemove,
+  onCheckout,
 }) {
   // اضغط Esc لإغلاق اللوحة
   useEffect(() => {
@@ -70,9 +71,9 @@ export default function CartDrawer({
           <button
             className="product__btn drawer__checkout"
             disabled={items.length === 0}
-            onClick={() => alert("Checkout coming soon")}
+            onClick={onCheckout}
           >
-            Checkout
+            Order on WhatsApp
           </button>
         </div>
       </aside>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { WHATSAPP_NUMBER } from "./config";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import Philosophy from "./Philosophy";
@@ -42,6 +43,21 @@ export default function App() {
   function removeItem(id) {
     setCart((prev) => prev.filter((i) => i.id !== id));
   }
+  function checkout() {
+    if (cart.length === 0) return;
+
+    const lines = cart.map(
+      (i) => `• ${i.name} x${i.qty} = $${i.price * i.qty}`,
+    );
+
+    const message =
+      "Hello Switch, I would like to order:\n\n" +
+      lines.join("\n") +
+      `\n\nTotal: $${total}`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+  }
 
   const count = cart.reduce((sum, i) => sum + i.qty, 0);
   const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
@@ -60,6 +76,7 @@ export default function App() {
         onClose={() => setCartOpen(false)}
         onChangeQty={changeQty}
         onRemove={removeItem}
+        onCheckout={checkout}
       />
     </>
   );
