@@ -36,9 +36,10 @@ export default function CartDrawer({
           <ul className="drawer__list">
             {items.map((item) => (
               <li key={item.id} className="cart-item">
-                <div
+                <img
                   className="cart-item__swatch"
-                  style={{ background: item.tone }}
+                  src={item.image}
+                  alt={item.name}
                 />
 
                 <div className="cart-item__info">

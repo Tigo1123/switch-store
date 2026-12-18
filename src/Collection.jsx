@@ -13,10 +13,10 @@ function ProductCard({ product, onAdd }) {
 
   return (
     <article className="product">
-      <div className="product__image" style={{ "--tone": product.tone }}>
-        <Logo size={64} />
-      </div>
-
+      <div className="product__image">
+        <img src={product.image} alt={product.name} loading="lazy" />
+      </div>{" "}
+      <Logo size={64} />
       <div className="product__info">
         <div>
           <span className="eyebrow">{product.category}</span>
@@ -24,7 +24,6 @@ function ProductCard({ product, onAdd }) {
         </div>
         <span className="product__price">${product.price}</span>
       </div>
-
       <button className="product__btn" onClick={handleClick}>
         {added ? "Added ✓" : "Add to cart"}
       </button>
