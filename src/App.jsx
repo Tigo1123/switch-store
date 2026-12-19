@@ -5,6 +5,7 @@ import Hero from "./Hero";
 import Philosophy from "./Philosophy";
 import Collection from "./Collection";
 import CartDrawer from "./CartDrawer";
+import Footer from "./Footer";
 
 export default function App() {
   const [cart, setCart] = useState(() => {
@@ -69,6 +70,7 @@ export default function App() {
       <Hero />
       <Philosophy />
       <Collection onAdd={addToCart} />
+      <Footer />
 
       <CartDrawer
         open={cartOpen}

@@ -44,7 +44,16 @@ function ProductCard({ product, onAdd }) {
     </article>
   );
 }
+const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+
 export default function Collection({ onAdd }) {
+  const [category, setCategory] = useState("All");
+
+  const visible =
+    category === "All"
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.category === category);
+
   return (
     <section className="collection" id="collection">
       <div className="collection__head">
@@ -53,8 +62,20 @@ export default function Collection({ onAdd }) {
         <span className="gold-line" />
       </div>
 
+      <div className="filters">
+        {CATEGORIES.map((c) => (
+          <button
+            key={c}
+            className={`filter ${category === c ? "active" : ""}`}
+            onClick={() => setCategory(c)}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
       <div className="collection__grid">
-        {PRODUCTS.map((p) => (
+        {visible.map((p) => (
           <ProductCard key={p.id} product={p} onAdd={onAdd} />
         ))}
       </div>
