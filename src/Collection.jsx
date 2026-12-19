@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { PRODUCTS } from "./products";
+import { PRODUCTS, SIZES } from "./products";
+import ProductModal from "./ProductModal";
 
-const SIZES = ["M", "L", "XL", "XXL"];
-function ProductCard({ product, onAdd }) {
+function ProductCard({ product, onAdd, onOpen }) {
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState("M");
 
@@ -14,9 +14,13 @@ function ProductCard({ product, onAdd }) {
 
   return (
     <article className="product">
-      <div className="product__image">
+      <button
+        className="product__image"
+        onClick={() => onOpen(product)}
+        aria-label={`View ${product.name}`}
+      >
         <img src={product.image} alt={product.name} loading="lazy" />
-      </div>
+      </button>
 
       <div className="product__info">
         <div>
@@ -44,10 +48,12 @@ function ProductCard({ product, onAdd }) {
     </article>
   );
 }
+
 const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
 
 export default function Collection({ onAdd }) {
   const [category, setCategory] = useState("All");
+  const [selected, setSelected] = useState(null);
 
   const visible =
     category === "All"
@@ -76,9 +82,22 @@ export default function Collection({ onAdd }) {
 
       <div className="collection__grid">
         {visible.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={onAdd} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            onAdd={onAdd}
+            onOpen={setSelected}
+          />
         ))}
       </div>
+
+      {selected && (
+        <ProductModal
+          product={selected}
+          onAdd={onAdd}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </section>
   );
 }
