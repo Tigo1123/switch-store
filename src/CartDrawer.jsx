@@ -35,27 +35,30 @@ export default function CartDrawer({
         ) : (
           <ul className="drawer__list">
             {items.map((item) => (
-              <li key={item.id} className="cart-item">
+              <li key={item.key} className="cart-item">
+                <span className="cart-item__name">{item.name}</span>
+                <span className="cart-item__size">Size: {item.size}</span>
+                <span className="cart-item__price">${item.price}</span>{" "}
                 <img
                   className="cart-item__swatch"
                   src={item.image}
                   alt={item.name}
                 />
-
                 <div className="cart-item__info">
                   <span className="cart-item__name">{item.name}</span>
                   <span className="cart-item__price">${item.price}</span>
 
                   <div className="qty">
-                    <button onClick={() => onChangeQty(item.id, -1)}>−</button>
+                    <button onClick={() => onChangeQty(item.key, -1)}>−</button>
+                    <button onClick={() => onChangeQty(item.key, 1)}>
+                      +
+                    </button>{" "}
                     <span>{item.qty}</span>
-                    <button onClick={() => onChangeQty(item.id, 1)}>+</button>
                   </div>
                 </div>
-
                 <button
                   className="cart-item__remove"
-                  onClick={() => onRemove(item.id)}
+                  onClick={() => onRemove(item.key)}
                 >
                   Remove
                 </button>

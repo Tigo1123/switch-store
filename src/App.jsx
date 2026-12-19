@@ -9,45 +9,46 @@ import CartDrawer from "./CartDrawer";
 export default function App() {
   const [cart, setCart] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("switch-cart")) || [];
+      const saved = JSON.parse(localStorage.getItem("switch-cart-v2"));
+      return Array.isArray(saved) ? saved : [];
     } catch {
       return [];
     }
   });
 
   useEffect(() => {
-    localStorage.setItem("switch-cart", JSON.stringify(cart));
+    localStorage.setItem("switch-cart-v2", JSON.stringify(cart));
   }, [cart]);
   const [cartOpen, setCartOpen] = useState(false);
 
-  function addToCart(product) {
+  function addToCart(product, size) {
+    const key = `${product.id}-${size}`;
     setCart((prev) => {
-      const exists = prev.find((i) => i.id === product.id);
+      const exists = prev.find((i) => i.key === key);
       if (exists) {
-        return prev.map((i) =>
-          i.id === product.id ? { ...i, qty: i.qty + 1 } : i,
-        );
+        return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i));
       }
-      return [...prev, { ...product, qty: 1 }];
+      return [...prev, { ...product, size, key, qty: 1 }];
     });
   }
 
-  function changeQty(id, delta) {
+  function changeQty(key, delta) {
     setCart((prev) =>
       prev
-        .map((i) => (i.id === id ? { ...i, qty: i.qty + delta } : i))
+        .map((i) => (i.key === key ? { ...i, qty: i.qty + delta } : i))
         .filter((i) => i.qty > 0),
     );
   }
 
-  function removeItem(id) {
-    setCart((prev) => prev.filter((i) => i.id !== id));
+  function removeItem(key) {
+    setCart((prev) => prev.filter((i) => i.key !== key));
   }
+
   function checkout() {
     if (cart.length === 0) return;
 
     const lines = cart.map(
-      (i) => `• ${i.name} x${i.qty} = $${i.price * i.qty}`,
+      (i) => `• ${i.name} (${i.size}) x${i.qty} = $${i.price * i.qty}`,
     );
 
     const message =

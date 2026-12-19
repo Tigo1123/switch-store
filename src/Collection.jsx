@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { PRODUCTS } from "./products";
-import Logo from "./Logo";
 
+const SIZES = ["M", "L", "XL", "XXL"];
 function ProductCard({ product, onAdd }) {
   const [added, setAdded] = useState(false);
+  const [size, setSize] = useState("M");
 
   function handleClick() {
-    onAdd(product);
+    onAdd(product, size);
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
   }
@@ -15,8 +16,8 @@ function ProductCard({ product, onAdd }) {
     <article className="product">
       <div className="product__image">
         <img src={product.image} alt={product.name} loading="lazy" />
-      </div>{" "}
-      <Logo size={64} />
+      </div>
+
       <div className="product__info">
         <div>
           <span className="eyebrow">{product.category}</span>
@@ -24,13 +25,25 @@ function ProductCard({ product, onAdd }) {
         </div>
         <span className="product__price">${product.price}</span>
       </div>
+
+      <div className="sizes">
+        {SIZES.map((s) => (
+          <button
+            key={s}
+            className={`size ${size === s ? "active" : ""}`}
+            onClick={() => setSize(s)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+
       <button className="product__btn" onClick={handleClick}>
         {added ? "Added ✓" : "Add to cart"}
       </button>
     </article>
   );
 }
-
 export default function Collection({ onAdd }) {
   return (
     <section className="collection" id="collection">

@@ -515,3 +515,29 @@ img.philosophy__image {
 img.cart-item__swatch {
   object-fit: cover;
 }
+.sizes {
+  display: flex;
+  gap: 8px;
+}
+.size {
+  flex: 1;
+  padding: 8px 0;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.size:hover {
+  border-color: var(--gold);
+}
+.size.active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.cart-item__size {
+  color: var(--grey);
+  font-size: 13px;
+}
