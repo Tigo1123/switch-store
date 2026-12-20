@@ -45,6 +45,7 @@ export default function App() {
   }, [customer]);
 
   function addToCart(product, size) {
+    if (product.soldOut) return;
     setSent(false);
     const key = `${product.id}-${size}`;
     setCart((prev) => {

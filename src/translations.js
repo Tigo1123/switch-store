@@ -95,6 +95,8 @@ export const TEXT = {
     "returns.title": "Exchange policy",
     "returns.text":
       "If the size doesn't fit, you can exchange it within 3 days of receiving your order, as long as the piece is unworn and the tags are still on. Message us on WhatsApp to arrange it.",
+    "badge.new": "New",
+    "badge.soldout": "Sold out",
   },
 
   ar: {
@@ -192,5 +194,7 @@ export const TEXT = {
     "returns.title": "سياسة الاستبدال",
     "returns.text":
       "إذا لم يناسبك المقاس، يمكنك استبداله خلال 3 أيام من استلام طلبك، بشرط أن تكون القطعة غير ملبوسة وعليها الملصقات. راسلنا على واتساب لترتيب ذلك.",
+    "badge.new": "جديد",
+    "badge.soldout": "نفد المخزون",
   },
 };

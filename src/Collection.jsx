@@ -8,19 +8,25 @@ function ProductCard({ product, onAdd }) {
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState("M");
 
+  const badge = product.soldOut ? "soldout" : product.badge;
+
   function handleClick() {
+    if (product.soldOut) return;
     onAdd(product, size);
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
   }
 
   return (
-    <article className="product">
+    <article className={`product ${product.soldOut ? "soldout" : ""}`}>
       <Link
         className="product__image"
         to={`/product/${product.id}`}
         aria-label={product.name[lang]}
       >
+        {badge && (
+          <span className={`badge badge--${badge}`}>{t(`badge.${badge}`)}</span>
+        )}
         <img src={product.image} alt={product.name[lang]} loading="lazy" />
       </Link>
 
@@ -44,8 +50,16 @@ function ProductCard({ product, onAdd }) {
         ))}
       </div>
 
-      <button className="product__btn" onClick={handleClick}>
-        {added ? t("btn.added") : t("btn.add")}
+      <button
+        className="product__btn"
+        onClick={handleClick}
+        disabled={product.soldOut}
+      >
+        {product.soldOut
+          ? t("badge.soldout")
+          : added
+            ? t("btn.added")
+            : t("btn.add")}
       </button>
     </article>
   );

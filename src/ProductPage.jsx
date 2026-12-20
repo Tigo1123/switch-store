@@ -20,6 +20,7 @@ export default function ProductPage({ onAdd }) {
   }, [product, lang]);
 
   function handleAdd() {
+    if (product.soldOut) return;
     onAdd(product, size);
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
@@ -46,14 +47,26 @@ export default function ProductPage({ onAdd }) {
     );
   }
 
+  const badge = product.soldOut ? "soldout" : product.badge;
+
   return (
     <section className="pdp">
-      <img className="pdp__img" src={product.image} alt={product.name[lang]} />
+      <img
+        className={`pdp__img ${product.soldOut ? "is-soldout" : ""}`}
+        src={product.image}
+        alt={product.name[lang]}
+      />
 
       <div className="pdp__info">
         <Link to="/#collection" className="pdp__back">
           {t("product.back")}
         </Link>
+
+        {badge && (
+          <span className={`badge badge--${badge} badge--inline`}>
+            {t(`badge.${badge}`)}
+          </span>
+        )}
 
         <span className="eyebrow">{t(`cat.${product.category}`)}</span>
         <h1 className="modal__name">{product.name[lang]}</h1>
@@ -72,14 +85,24 @@ export default function ProductPage({ onAdd }) {
             </button>
           ))}
         </div>
+
         <Link to="/#info" className="size-link">
           {t("size.link")}
         </Link>
 
         <div className="pdp__actions">
-          <button className="product__btn" onClick={handleAdd}>
-            {added ? t("btn.added") : t("btn.add")}
+          <button
+            className="product__btn"
+            onClick={handleAdd}
+            disabled={product.soldOut}
+          >
+            {product.soldOut
+              ? t("badge.soldout")
+              : added
+                ? t("btn.added")
+                : t("btn.add")}
           </button>
+
           <button
             className="product__btn product__btn--ghost"
             onClick={copyLink}

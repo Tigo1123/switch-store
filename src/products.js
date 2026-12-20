@@ -3,6 +3,8 @@ export const SIZES = ["M", "L", "XL", "XXL"];
 export const PRODUCTS = [
   {
     id: 1,
+    badge: "new", // شارة "جديد"
+
     category: "Sweatshirts",
     price: 45,
     image: "/images/black-quarter-zip.jpg",
@@ -26,6 +28,8 @@ export const PRODUCTS = [
   {
     id: 3,
     category: "Outerwear",
+    badge: "new", // شارة "جديد"
+
     price: 90,
     image: "/images/black-leather-jacket.jpg",
     name: { en: "Black Leather Jacket", ar: "جاكيت جلد أسود" },
@@ -37,6 +41,8 @@ export const PRODUCTS = [
   {
     id: 4,
     category: "Outerwear",
+    soldOut: true, // شارة "نفد المخزون"
+
     price: 90,
     image: "/images/tan-leather-jacket.jpg",
     name: { en: "Tan Leather Jacket", ar: "جاكيت جلد بني فاتح" },
@@ -48,6 +54,8 @@ export const PRODUCTS = [
   {
     id: 5,
     category: "Hoodies",
+    soldOut: true, // شارة "نفد المخزون"
+
     price: 50,
     image: "/images/beige-zip-hoodie.jpg",
     name: { en: "Zip Hoodie", ar: "هودي بسحّاب" },
@@ -59,6 +67,8 @@ export const PRODUCTS = [
   {
     id: 6,
     category: "Outerwear",
+    badge: "new", // شارة "جديد"
+
     price: 70,
     image: "/images/cream-track-jacket.jpg",
     name: { en: "Track Jacket", ar: "جاكيت رياضي" },

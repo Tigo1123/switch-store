@@ -1089,3 +1089,46 @@ a.product__image {
     display: flex;
   }
 }
+/* ========== Badges ========== */
+.product__image {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 1;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.badge--new {
+  background: var(--gold);
+  color: var(--black);
+}
+.badge--soldout {
+  background: rgba(20, 20, 20, 0.85);
+  color: var(--grey);
+  border: 1px solid var(--line);
+}
+.badge--inline {
+  position: static;
+  align-self: flex-start;
+}
+
+.product.soldout .product__image img,
+.pdp__img.is-soldout {
+  filter: grayscale(1) brightness(0.55);
+}
+
+.product__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.product__btn:disabled:hover {
+  background: transparent;
+  color: var(--gold);
+}
