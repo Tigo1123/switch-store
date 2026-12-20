@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { PRODUCTS, SIZES } from "./products";
 import ProductModal from "./ProductModal";
+import { useSettings } from "./SettingsContext";
 
 function ProductCard({ product, onAdd, onOpen }) {
+  const { lang, t } = useSettings();
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState("M");
 
@@ -17,15 +19,15 @@ function ProductCard({ product, onAdd, onOpen }) {
       <button
         className="product__image"
         onClick={() => onOpen(product)}
-        aria-label={`View ${product.name}`}
+        aria-label={product.name[lang]}
       >
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img src={product.image} alt={product.name[lang]} loading="lazy" />
       </button>
 
       <div className="product__info">
         <div>
-          <span className="eyebrow">{product.category}</span>
-          <h3 className="product__name">{product.name}</h3>
+          <span className="eyebrow">{t(`cat.${product.category}`)}</span>
+          <h3 className="product__name">{product.name[lang]}</h3>
         </div>
         <span className="product__price">${product.price}</span>
       </div>
@@ -43,7 +45,7 @@ function ProductCard({ product, onAdd, onOpen }) {
       </div>
 
       <button className="product__btn" onClick={handleClick}>
-        {added ? "Added ✓" : "Add to cart"}
+        {added ? t("btn.added") : t("btn.add")}
       </button>
     </article>
   );
@@ -52,6 +54,7 @@ function ProductCard({ product, onAdd, onOpen }) {
 const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
 
 export default function Collection({ onAdd }) {
+  const { t } = useSettings();
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(null);
 
@@ -63,8 +66,8 @@ export default function Collection({ onAdd }) {
   return (
     <section className="collection" id="collection">
       <div className="collection__head">
-        <span className="eyebrow">The Collection</span>
-        <h2 className="philosophy__title">Signature pieces</h2>
+        <span className="eyebrow">{t("col.eyebrow")}</span>
+        <h2 className="philosophy__title">{t("col.title")}</h2>
         <span className="gold-line" />
       </div>
 
@@ -75,7 +78,7 @@ export default function Collection({ onAdd }) {
             className={`filter ${category === c ? "active" : ""}`}
             onClick={() => setCategory(c)}
           >
-            {c}
+            {c === "All" ? t("col.all") : t(`cat.${c}`)}
           </button>
         ))}
       </div>

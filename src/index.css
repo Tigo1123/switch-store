@@ -781,3 +781,92 @@ button.product__image {
     transition: none;
   }
 }
+/* ========== Language / country buttons ========== */
+.switch-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.switch-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ========== Arabic / RTL ========== */
+:root[lang="ar"] {
+  --sans: "Cairo", sans-serif;
+  --serif: "Amiri", serif;
+}
+
+/* المسافات بين الحروف تكسر اتصال الحروف العربية */
+:root[lang="ar"] body * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+[dir="rtl"] .hero__dots {
+  left: auto;
+  right: 40px;
+}
+[dir="rtl"] .hero__cta svg,
+[dir="rtl"] .link-arrow svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .hero__cta:hover svg {
+  transform: scaleX(-1) translateX(6px);
+}
+
+[dir="rtl"] .drawer {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+}
+[dir="rtl"] .drawer.open {
+  transform: none;
+}
+/* ========== Order form ========== */
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+}
+.drawer__list {
+  flex: none;
+  overflow: visible;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 28px 24px;
+}
+.field {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--silver);
+  font: inherit;
+  font-size: 14px;
+  resize: none;
+}
+.field::placeholder {
+  color: var(--grey);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.field.error {
+  border-color: #c0564b;
+}
+.form__error {
+  color: #e08b80;
+  font-size: 13px;
+}

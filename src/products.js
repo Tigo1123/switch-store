@@ -3,56 +3,68 @@ export const SIZES = ["M", "L", "XL", "XXL"];
 export const PRODUCTS = [
   {
     id: 1,
-    name: "Quarter-Zip Sweatshirt",
     category: "Sweatshirts",
     price: 45,
     image: "/images/black-quarter-zip.jpg",
-    description:
-      "Soft black sweatshirt with a quarter-zip collar and ribbed cuffs. Easy everyday layering.",
+    name: { en: "Quarter-Zip Sweatshirt", ar: "سويتشيرت بسحّاب نصفي" },
+    description: {
+      en: "Soft black sweatshirt with a quarter-zip collar and ribbed cuffs. Easy everyday layering.",
+      ar: "سويتشيرت أسود ناعم بياقة بسحّاب نصفي وأساور مضلّعة. مناسب للارتداء اليومي.",
+    },
   },
   {
     id: 2,
-    name: "Burgundy Leather Jacket",
     category: "Outerwear",
     price: 90,
     image: "/images/burgundy-leather-jacket.jpg",
-    description:
-      "Bomber-style jacket in deep burgundy with a front zip, side pockets and elastic cuffs.",
+    name: { en: "Burgundy Leather Jacket", ar: "جاكيت جلد عنابي" },
+    description: {
+      en: "Bomber-style jacket in deep burgundy with a front zip, side pockets and elastic cuffs.",
+      ar: "جاكيت بومبر بلون عنابي غامق، بسحّاب أمامي وجيوب جانبية وأساور مطاطية.",
+    },
   },
   {
     id: 3,
-    name: "Black Leather Jacket",
     category: "Outerwear",
     price: 90,
     image: "/images/black-leather-jacket.jpg",
-    description:
-      "Classic black bomber-style jacket with a collar, front zip and elastic cuffs.",
+    name: { en: "Black Leather Jacket", ar: "جاكيت جلد أسود" },
+    description: {
+      en: "Classic black bomber-style jacket with a collar, front zip and elastic cuffs.",
+      ar: "جاكيت بومبر أسود كلاسيكي بياقة وسحّاب أمامي وأساور مطاطية.",
+    },
   },
   {
     id: 4,
-    name: "Tan Leather Jacket",
     category: "Outerwear",
     price: 90,
     image: "/images/tan-leather-jacket.jpg",
-    description:
-      "Warm tan bomber-style jacket with a collar, front zip and elastic cuffs.",
+    name: { en: "Tan Leather Jacket", ar: "جاكيت جلد بني فاتح" },
+    description: {
+      en: "Warm tan bomber-style jacket with a collar, front zip and elastic cuffs.",
+      ar: "جاكيت بومبر بلون بني دافئ بياقة وسحّاب أمامي وأساور مطاطية.",
+    },
   },
   {
     id: 5,
-    name: "Zip Hoodie",
     category: "Hoodies",
     price: 50,
     image: "/images/beige-zip-hoodie.jpg",
-    description:
-      "Beige zip-up hoodie with drawstrings, front pockets and ribbed cuffs.",
+    name: { en: "Zip Hoodie", ar: "هودي بسحّاب" },
+    description: {
+      en: "Beige zip-up hoodie with drawstrings, front pockets and ribbed cuffs.",
+      ar: "هودي بيج بسحّاب وغطاء رأس وجيوب أمامية وأساور مضلّعة.",
+    },
   },
   {
     id: 6,
-    name: "Track Jacket",
     category: "Outerwear",
     price: 70,
     image: "/images/cream-track-jacket.jpg",
-    description:
-      "Cream track jacket with a black collar and patterned side panels.",
+    name: { en: "Track Jacket", ar: "جاكيت رياضي" },
+    description: {
+      en: "Cream track jacket with a black collar and patterned side panels.",
+      ar: "جاكيت رياضي كريمي بياقة سوداء وأشرطة جانبية منقوشة.",
+    },
   },
 ];

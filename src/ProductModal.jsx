@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { SIZES } from "./products";
+import { useSettings } from "./SettingsContext";
 
 export default function ProductModal({ product, onAdd, onClose }) {
+  const { lang, t } = useSettings();
   const [size, setSize] = useState("M");
   const [added, setAdded] = useState(false);
 
@@ -31,18 +33,26 @@ export default function ProductModal({ product, onAdd, onClose }) {
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modal__close" onClick={onClose} aria-label="Close">
+        <button
+          className="modal__close"
+          onClick={onClose}
+          aria-label={t("cart.close")}
+        >
           ✕
         </button>
 
-        <img className="modal__img" src={product.image} alt={product.name} />
+        <img
+          className="modal__img"
+          src={product.image}
+          alt={product.name[lang]}
+        />
 
         <div className="modal__info">
-          <span className="eyebrow">{product.category}</span>
-          <h3 className="modal__name">{product.name}</h3>
+          <span className="eyebrow">{t(`cat.${product.category}`)}</span>
+          <h3 className="modal__name">{product.name[lang]}</h3>
           <span className="product__price">${product.price}</span>
           <span className="gold-line" />
-          <p className="philosophy__desc">{product.description}</p>
+          <p className="philosophy__desc">{product.description[lang]}</p>
 
           <div className="sizes">
             {SIZES.map((s) => (
@@ -57,7 +67,7 @@ export default function ProductModal({ product, onAdd, onClose }) {
           </div>
 
           <button className="product__btn" onClick={handleAdd}>
-            {added ? "Added ✓" : "Add to cart"}
+            {added ? t("btn.added") : t("btn.add")}
           </button>
         </div>
       </div>

@@ -1,11 +1,20 @@
 import { useState } from "react";
 import Logo from "./Logo";
+import { useSettings } from "./SettingsContext";
+import { COUNTRIES } from "./config";
 
-const LINKS = ["Home", "Collection", "About", "Shop", "Journal", "Contact"];
+const LINKS = [
+  { id: "home", key: "nav.home" },
+  { id: "about", key: "nav.about" },
+  { id: "collection", key: "nav.collection" },
+  { id: "contact", key: "nav.contact" },
+];
 
 export default function Navbar({ cartCount, onCartClick }) {
-  const [active, setActive] = useState("Home");
-  // امسح هذا السطر: const [cartCount] = useState(0);
+  const { lang, setLang, country, setCountry, t } = useSettings();
+  const [active, setActive] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const c = COUNTRIES[country];
 
   return (
     <header className="navbar">
@@ -14,40 +23,55 @@ export default function Navbar({ cartCount, onCartClick }) {
         <span className="gold-text">Switch</span>
       </a>
 
-      <ul className="navbar__links">
+      <ul className={`navbar__links ${menuOpen ? "open" : ""}`}>
         {LINKS.map((link) => (
-          <li key={link}>
+          <li key={link.id}>
             <a
-              href={`#${link.toLowerCase()}`}
-              className={`navbar__link ${active === link ? "active" : ""}`}
-              onClick={() => setActive(link)}
+              href={`#${link.id}`}
+              className={`navbar__link ${active === link.id ? "active" : ""}`}
+              onClick={() => {
+                setActive(link.id);
+                setMenuOpen(false);
+              }}
             >
-              {link}
+              {t(link.key)}
             </a>
           </li>
         ))}
       </ul>
 
       <div className="navbar__icons">
-        <button aria-label="Search">
-          <svg viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
+        <button
+          className="switch-btn"
+          onClick={() => setLang(lang === "ar" ? "en" : "ar")}
+        >
+          {lang === "ar" ? "EN" : "عربي"}
         </button>
-        <button aria-label="Account">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-          </svg>
+
+        <button
+          className="switch-btn"
+          onClick={() => setCountry(country === "SD" ? "EG" : "SD")}
+        >
+          {c.flag} {c.currency}
         </button>
+
         <button aria-label="Cart" onClick={onCartClick}>
-          {" "}
           <svg viewBox="0 0 24 24">
             <path d="M5 8h14l-1 13H6z" />
             <path d="M9 8V6a3 3 0 016 0v2" />
           </svg>
           <span className="cart-count">({cartCount})</span>
+        </button>
+
+        <button
+          className="navbar__burger"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span />
+          <span />
+          <span />
         </button>
       </div>
     </header>

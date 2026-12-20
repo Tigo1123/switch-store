@@ -1,26 +1,47 @@
 import { useState, useEffect } from "react";
-import { WHATSAPP_NUMBER } from "./config";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import Philosophy from "./Philosophy";
 import Collection from "./Collection";
-import CartDrawer from "./CartDrawer";
 import Footer from "./Footer";
+import CartDrawer from "./CartDrawer";
+import { WHATSAPP_NUMBER } from "./config";
+import { useSettings } from "./SettingsContext";
+
+const CART_KEY = "switch-cart-v3";
+const CUSTOMER_KEY = "switch-customer";
+const EMPTY_CUSTOMER = { name: "", city: "", address: "" };
 
 export default function App() {
+  const { lang, country, t } = useSettings();
+
   const [cart, setCart] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("switch-cart-v2"));
+      const saved = JSON.parse(localStorage.getItem(CART_KEY));
       return Array.isArray(saved) ? saved : [];
     } catch {
       return [];
     }
   });
 
-  useEffect(() => {
-    localStorage.setItem("switch-cart-v2", JSON.stringify(cart));
-  }, [cart]);
+  const [customer, setCustomer] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY));
+      return { ...EMPTY_CUSTOMER, ...(saved || {}) };
+    } catch {
+      return EMPTY_CUSTOMER;
+    }
+  });
+
   const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+    localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+  }, [customer]);
 
   function addToCart(product, size) {
     const key = `${product.id}-${size}`;
@@ -45,24 +66,34 @@ export default function App() {
     setCart((prev) => prev.filter((i) => i.key !== key));
   }
 
+  const count = cart.reduce((sum, i) => sum + i.qty, 0);
+  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
   function checkout() {
     if (cart.length === 0) return;
 
     const lines = cart.map(
-      (i) => `• ${i.name} (${i.size}) x${i.qty} = $${i.price * i.qty}`,
+      (i) => `• ${i.name[lang]} (${i.size}) x${i.qty} = $${i.price * i.qty}`,
     );
 
+    const details = [
+      `${t("order.name")}: ${customer.name.trim()}`,
+      `${t("order.country")}: ${t(`country.${country}`)}`,
+      `${t("order.city")}: ${customer.city.trim()}`,
+      `${t("order.address")}: ${customer.address.trim()}`,
+    ];
+
     const message =
-      "Hello Switch, I would like to order:\n\n" +
+      t("order.hello") +
+      "\n\n" +
       lines.join("\n") +
-      `\n\nTotal: $${total}`;
+      `\n\n${t("order.total")}: $${total}` +
+      "\n\n" +
+      details.join("\n");
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   }
-
-  const count = cart.reduce((sum, i) => sum + i.qty, 0);
-  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   return (
     <>
@@ -76,6 +107,8 @@ export default function App() {
         open={cartOpen}
         items={cart}
         total={total}
+        customer={customer}
+        onCustomerChange={setCustomer}
         onClose={() => setCartOpen(false)}
         onChangeQty={changeQty}
         onRemove={removeItem}
