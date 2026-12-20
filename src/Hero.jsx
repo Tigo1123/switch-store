@@ -1,18 +1,20 @@
 import { useState, useEffect } from "react";
-import Logo from "./Logo";
+import { Link } from "react-router-dom";
 import Arrow from "./Arrow";
+import { PRODUCTS } from "./products";
 import { useSettings } from "./SettingsContext";
 
 const SLIDES = [
-  { id: 1, glow: ["30%", "30%"] },
-  { id: 2, glow: ["72%", "35%"] },
-  { id: 3, glow: ["50%", "75%"] },
+  { id: 1, productId: 3, glow: ["25%", "35%"] },
+  { id: 2, productId: 2, glow: ["72%", "40%"] },
+  { id: 3, productId: 5, glow: ["50%", "70%"] },
 ];
 
 export default function Hero() {
-  const { t } = useSettings();
+  const { lang, t } = useSettings();
   const [current, setCurrent] = useState(0);
   const slide = SLIDES[current];
+  const product = PRODUCTS.find((p) => p.id === slide.productId);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -28,22 +30,8 @@ export default function Hero() {
         style={{ left: slide.glow[0], top: slide.glow[1] }}
       />
 
-      <div className="hero__dots">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.id}
-            className={`hero__dot ${current === i ? "active" : ""}`}
-            onClick={() => setCurrent(i)}
-          >
-            {String(i + 1).padStart(2, "0")}
-          </button>
-        ))}
-      </div>
-
-      <div className="hero__content">
-        <Logo size={150} />
-
-        <div className="hero__slide" key={current}>
+      <div className="hero__grid" key={current}>
+        <div className="hero__text">
           <span className="eyebrow">{t(`hero.${slide.id}.kicker`)}</span>
           <h1 className="hero__title gold-text">
             {t(`hero.${slide.id}.title`)}
@@ -60,6 +48,26 @@ export default function Hero() {
             {t(`hero.${slide.id}.cta`)} <Arrow />
           </a>
         </div>
+
+        <Link
+          to={`/product/${product.id}`}
+          className="hero__poster"
+          aria-label={product.name[lang]}
+        >
+          <img src={product.image} alt={product.name[lang]} />
+        </Link>
+      </div>
+
+      <div className="hero__dots">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.id}
+            className={`hero__dot ${current === i ? "active" : ""}`}
+            onClick={() => setCurrent(i)}
+          >
+            {String(i + 1).padStart(2, "0")}
+          </button>
+        ))}
       </div>
     </section>
   );

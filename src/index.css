@@ -1003,3 +1003,89 @@ a.product__image {
     padding: 64px 20px;
   }
 }
+
+/* ========== Hero split layout ========== */
+.hero {
+  min-height: 86vh;
+  padding: 56px 48px 96px;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: center;
+  animation: slideIn 0.9s ease both;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  text-align: start;
+}
+.hero__title {
+  font-size: 76px;
+}
+.hero__tagline {
+  margin-top: 0;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+}
+
+.hero__poster {
+  display: block;
+  justify-self: center;
+  width: min(380px, 100%);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s;
+}
+.hero__poster:hover {
+  transform: translateY(-6px);
+}
+.hero__poster img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* الأرقام 01 02 03 تحت في النص */
+.hero__dots,
+[dir="rtl"] .hero__dots {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: 28px;
+  transform: translateX(-50%);
+  flex-direction: row;
+  gap: 28px;
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 32px 20px 88px;
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .hero__text {
+    align-items: center;
+    text-align: center;
+  }
+  .hero__title {
+    font-size: 52px;
+  }
+  .hero__poster {
+    width: min(300px, 100%);
+  }
+  .hero__dots {
+    display: flex;
+  }
+}
