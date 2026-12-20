@@ -8,6 +8,7 @@ const LINKS = [
   { id: "home", key: "nav.home" },
   { id: "about", key: "nav.about" },
   { id: "collection", key: "nav.collection" },
+  { id: "info", key: "nav.info" },
   { id: "contact", key: "nav.contact" },
 ];
 

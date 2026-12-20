@@ -72,6 +72,9 @@ export default function ProductPage({ onAdd }) {
             </button>
           ))}
         </div>
+        <Link to="/#info" className="size-link">
+          {t("size.link")}
+        </Link>
 
         <div className="pdp__actions">
           <button className="product__btn" onClick={handleAdd}>

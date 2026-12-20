@@ -70,6 +70,31 @@ export const TEXT = {
     "product.copied": "Link copied ✓",
     "product.notfound": "Product not found.",
     "cart.sent": "Order sent! We'll contact you on WhatsApp soon.",
+    "nav.info": "Info",
+    "info.eyebrow": "Good to know",
+    "info.title": "Size, delivery & returns",
+    "info.tab.size": "Size guide",
+    "info.tab.delivery": "Delivery",
+    "info.tab.returns": "Returns",
+
+    "size.intro":
+      "Garment measurements in centimetres. If you are between two sizes, choose the larger one.",
+    "size.col.size": "Size",
+    "size.col.chest": "Chest",
+    "size.col.length": "Length",
+    "size.col.sleeve": "Sleeve",
+    "size.link": "Size guide",
+
+    "delivery.to": "Delivery to",
+    "delivery.SD":
+      "Orders inside your city usually arrive in 1–3 days, and other states in 3–7 days. We confirm the delivery fee with you on WhatsApp before sending.",
+    "delivery.EG":
+      "Cairo and Giza usually take 1–3 days, and other governorates 3–7 days. We confirm the delivery fee with you on WhatsApp before sending.",
+    "delivery.note":
+      "The payment method and the exact delivery time are confirmed with you on WhatsApp.",
+    "returns.title": "Exchange policy",
+    "returns.text":
+      "If the size doesn't fit, you can exchange it within 3 days of receiving your order, as long as the piece is unworn and the tags are still on. Message us on WhatsApp to arrange it.",
   },
 
   ar: {
@@ -143,5 +168,29 @@ export const TEXT = {
     "product.copied": "تم نسخ الرابط ✓",
     "product.notfound": "المنتج غير موجود.",
     "cart.sent": "تم إرسال طلبك! سنتواصل معك عبر واتساب قريباً.",
+    "nav.info": "معلومات",
+    "info.eyebrow": "مهم تعرفه",
+    "info.title": "المقاسات والتوصيل والاستبدال",
+    "info.tab.size": "دليل المقاسات",
+    "info.tab.delivery": "التوصيل",
+    "info.tab.returns": "الاستبدال",
+
+    "size.intro": "قياسات القطعة بالسنتيمتر. إذا كنت بين مقاسين، اختر الأكبر.",
+    "size.col.size": "المقاس",
+    "size.col.chest": "الصدر",
+    "size.col.length": "الطول",
+    "size.col.sleeve": "الكم",
+    "size.link": "دليل المقاسات",
+
+    "delivery.to": "التوصيل إلى",
+    "delivery.SD":
+      "الطلبات داخل مدينتك تصل عادةً خلال 1–3 أيام، والولايات الأخرى خلال 3–7 أيام. نؤكد معك تكلفة التوصيل في واتساب قبل الإرسال.",
+    "delivery.EG":
+      "القاهرة والجيزة عادةً خلال 1–3 أيام، والمحافظات الأخرى خلال 3–7 أيام. نؤكد معك تكلفة التوصيل في واتساب قبل الإرسال.",
+    "delivery.note":
+      "طريقة الدفع وموعد التوصيل بالضبط نتفق عليهما معك في واتساب.",
+    "returns.title": "سياسة الاستبدال",
+    "returns.text":
+      "إذا لم يناسبك المقاس، يمكنك استبداله خلال 3 أيام من استلام طلبك، بشرط أن تكون القطعة غير ملبوسة وعليها الملصقات. راسلنا على واتساب لترتيب ذلك.",
   },
 };
