@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import Navbar from "./Navbar";
-import Hero from "./Hero";
-import Philosophy from "./Philosophy";
-import Collection from "./Collection";
+import { Routes, Route } from "react-router-dom";
+import Home from "./Home";
+import ProductPage from "./ProductPage";
+import ScrollToHash from "./ScrollToHash";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
 import { WHATSAPP_NUMBER } from "./config";
@@ -34,7 +35,7 @@ export default function App() {
   });
 
   const [cartOpen, setCartOpen] = useState(false);
-
+  const [sent, setSent] = useState(false);
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
@@ -44,6 +45,7 @@ export default function App() {
   }, [customer]);
 
   function addToCart(product, size) {
+    setSent(false);
     const key = `${product.id}-${size}`;
     setCart((prev) => {
       const exists = prev.find((i) => i.key === key);
@@ -93,14 +95,23 @@ export default function App() {
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
+    setCart([]);
+    setCustomer(EMPTY_CUSTOMER);
+    setSent(true);
   }
 
   return (
     <>
       <Navbar cartCount={count} onCartClick={() => setCartOpen(true)} />
-      <Hero />
-      <Philosophy />
-      <Collection onAdd={addToCart} />
+      <ScrollToHash />
+      <Routes>
+        <Route path="/" element={<Home onAdd={addToCart} />} />
+        <Route
+          path="/product/:id"
+          element={<ProductPage onAdd={addToCart} />}
+        />
+        <Route path="*" element={<Home onAdd={addToCart} />} />
+      </Routes>
       <Footer />
 
       <CartDrawer
@@ -114,6 +125,7 @@ export default function App() {
         onRemove={removeItem}
         onCheckout={checkout}
       />
+      <p className="drawer__empty">{sent ? t("cart.sent") : t("cart.empty")}</p>
     </>
   );
 }

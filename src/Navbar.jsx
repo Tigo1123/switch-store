@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { useSettings } from "./SettingsContext";
 import { COUNTRIES } from "./config";
@@ -18,16 +19,16 @@ export default function Navbar({ cartCount, onCartClick }) {
 
   return (
     <header className="navbar">
-      <a href="#home" className="navbar__logo">
+      <Link to="/#home" className="navbar__logo">
         <Logo size={44} />
         <span className="gold-text">Switch</span>
-      </a>
+      </Link>
 
       <ul className={`navbar__links ${menuOpen ? "open" : ""}`}>
         {LINKS.map((link) => (
           <li key={link.id}>
-            <a
-              href={`#${link.id}`}
+            <Link
+              to={`/#${link.id}`}
               className={`navbar__link ${active === link.id ? "active" : ""}`}
               onClick={() => {
                 setActive(link.id);
@@ -35,7 +36,7 @@ export default function Navbar({ cartCount, onCartClick }) {
               }}
             >
               {t(link.key)}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

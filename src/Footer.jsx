@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config";
 import { useSettings } from "./SettingsContext";
@@ -29,9 +30,9 @@ export default function Footer() {
 
       <div className="footer__col">
         <span className="eyebrow">{t("footer.explore")}</span>
-        <a href="#home">{t("nav.home")}</a>
-        <a href="#about">{t("nav.about")}</a>
-        <a href="#collection">{t("nav.collection")}</a>
+        <Link to="/#home">{t("nav.home")}</Link>
+        <Link to="/#about">{t("nav.about")}</Link>
+        <Link to="/#collection">{t("nav.collection")}</Link>
       </div>
 
       <p className="footer__copy">

@@ -65,6 +65,11 @@ export const TEXT = {
     "order.country": "Country",
     "order.city": "City",
     "order.address": "Address",
+    "product.back": "Back to collection",
+    "product.copy": "Copy link",
+    "product.copied": "Link copied ✓",
+    "product.notfound": "Product not found.",
+    "cart.sent": "Order sent! We'll contact you on WhatsApp soon.",
   },
 
   ar: {
@@ -133,5 +138,10 @@ export const TEXT = {
     "order.country": "الدولة",
     "order.city": "المدينة",
     "order.address": "العنوان",
+    "product.back": "العودة إلى المجموعة",
+    "product.copy": "نسخ الرابط",
+    "product.copied": "تم نسخ الرابط ✓",
+    "product.notfound": "المنتج غير موجود.",
+    "cart.sent": "تم إرسال طلبك! سنتواصل معك عبر واتساب قريباً.",
   },
 };

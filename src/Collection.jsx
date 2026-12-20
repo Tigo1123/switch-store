@@ -1,9 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { PRODUCTS, SIZES } from "./products";
-import ProductModal from "./ProductModal";
 import { useSettings } from "./SettingsContext";
 
-function ProductCard({ product, onAdd, onOpen }) {
+function ProductCard({ product, onAdd }) {
   const { lang, t } = useSettings();
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState("M");
@@ -16,13 +16,13 @@ function ProductCard({ product, onAdd, onOpen }) {
 
   return (
     <article className="product">
-      <button
+      <Link
         className="product__image"
-        onClick={() => onOpen(product)}
+        to={`/product/${product.id}`}
         aria-label={product.name[lang]}
       >
         <img src={product.image} alt={product.name[lang]} loading="lazy" />
-      </button>
+      </Link>
 
       <div className="product__info">
         <div>
@@ -56,7 +56,6 @@ const CATEGORIES = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
 export default function Collection({ onAdd }) {
   const { t } = useSettings();
   const [category, setCategory] = useState("All");
-  const [selected, setSelected] = useState(null);
 
   const visible =
     category === "All"
@@ -85,22 +84,9 @@ export default function Collection({ onAdd }) {
 
       <div className="collection__grid">
         {visible.map((p) => (
-          <ProductCard
-            key={p.id}
-            product={p}
-            onAdd={onAdd}
-            onOpen={setSelected}
-          />
+          <ProductCard key={p.id} product={p} onAdd={onAdd} />
         ))}
       </div>
-
-      {selected && (
-        <ProductModal
-          product={selected}
-          onAdd={onAdd}
-          onClose={() => setSelected(null)}
-        />
-      )}
     </section>
   );
 }
