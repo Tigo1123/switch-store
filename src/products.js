@@ -6,7 +6,7 @@ export const PRODUCTS = [
     badge: "new", // شارة "جديد"
 
     category: "Sweatshirts",
-    price: 45,
+    price: { SD: 60000, EG: 1800 }, // منتج 1: سويتشيرت
     image: "/images/black-quarter-zip.jpg",
     name: { en: "Quarter-Zip Sweatshirt", ar: "سويتشيرت بسحّاب نصفي" },
     description: {
@@ -17,7 +17,7 @@ export const PRODUCTS = [
   {
     id: 2,
     category: "Outerwear",
-    price: 90,
+    price: { SD: 120000, EG: 3500 }, // منتج 2: جاكيت عنابي
     image: "/images/burgundy-leather-jacket.jpg",
     name: { en: "Burgundy Leather Jacket", ar: "جاكيت جلد عنابي" },
     description: {
@@ -30,7 +30,7 @@ export const PRODUCTS = [
     category: "Outerwear",
     badge: "new", // شارة "جديد"
 
-    price: 90,
+    price: { SD: 120000, EG: 3500 }, // منتج 3: جاكيت أسود
     image: "/images/black-leather-jacket.jpg",
     name: { en: "Black Leather Jacket", ar: "جاكيت جلد أسود" },
     description: {
@@ -43,7 +43,7 @@ export const PRODUCTS = [
     category: "Outerwear",
     soldOut: true, // شارة "نفد المخزون"
 
-    price: 90,
+    price: { SD: 120000, EG: 3500 }, // منتج 4: جاكيت بني
     image: "/images/tan-leather-jacket.jpg",
     name: { en: "Tan Leather Jacket", ar: "جاكيت جلد بني فاتح" },
     description: {
@@ -56,7 +56,7 @@ export const PRODUCTS = [
     category: "Hoodies",
     soldOut: true, // شارة "نفد المخزون"
 
-    price: 50,
+    price: { SD: 70000, EG: 2000 }, // منتج 5: هودي
     image: "/images/beige-zip-hoodie.jpg",
     name: { en: "Zip Hoodie", ar: "هودي بسحّاب" },
     description: {
@@ -69,8 +69,7 @@ export const PRODUCTS = [
     category: "Outerwear",
     badge: "new", // شارة "جديد"
 
-    price: 70,
-    image: "/images/cream-track-jacket.jpg",
+    price: { SD: 95000, EG: 2700 }, // منتج 6: جاكيت رياضي    image: "/images/cream-track-jacket.jpg",
     name: { en: "Track Jacket", ar: "جاكيت رياضي" },
     description: {
       en: "Cream track jacket with a black collar and patterned side panels.",

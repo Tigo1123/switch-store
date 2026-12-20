@@ -1,3 +1,4 @@
+import { COUNTRIES } from "./config";
 import { createContext, useContext, useEffect, useState } from "react";
 import { TEXT } from "./translations";
 
@@ -26,9 +27,16 @@ export function SettingsProvider({ children }) {
   }, [country]);
 
   const t = (key) => TEXT[lang][key] ?? key;
+  const money = (amount) =>
+    `${new Intl.NumberFormat("en-US").format(amount)} ${COUNTRIES[country].label[lang]}`;
+
+  const priceOf = (product) => product.price[country];
 
   return (
-    <SettingsContext.Provider value={{ lang, setLang, country, setCountry, t }}>
+    <SettingsContext.Provider
+      value={{ lang, setLang, country, setCountry, t, money, priceOf }}
+    >
+      {" "}
       {children}
     </SettingsContext.Provider>
   );

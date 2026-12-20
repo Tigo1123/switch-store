@@ -12,7 +12,7 @@ export default function CartDrawer({
   onRemove,
   onCheckout,
 }) {
-  const { lang, t } = useSettings();
+  const { lang, t, money, priceOf } = useSettings();
   const [showErrors, setShowErrors] = useState(false);
 
   const missing =
@@ -73,7 +73,9 @@ export default function CartDrawer({
                       <span className="cart-item__size">
                         {t("cart.size")}: {item.size}
                       </span>
-                      <span className="cart-item__price">${item.price}</span>
+                      <span className="cart-item__price">
+                        {money(priceOf(item))}
+                      </span>
 
                       <div className="qty">
                         <button onClick={() => onChangeQty(item.key, -1)}>
@@ -135,7 +137,7 @@ export default function CartDrawer({
         <div className="drawer__foot">
           <div className="drawer__total">
             <span>{t("cart.total")}</span>
-            <span className="gold-text">${total}</span>
+            <span className="gold-text">{money(total)}</span>
           </div>
           <button
             className="product__btn drawer__checkout"

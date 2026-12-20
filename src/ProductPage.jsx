@@ -5,7 +5,7 @@ import { useSettings } from "./SettingsContext";
 
 export default function ProductPage({ onAdd }) {
   const { id } = useParams();
-  const { lang, t } = useSettings();
+  const { lang, t, money, priceOf } = useSettings();
   const product = PRODUCTS.find((p) => String(p.id) === id);
 
   const [size, setSize] = useState("M");
@@ -70,7 +70,7 @@ export default function ProductPage({ onAdd }) {
 
         <span className="eyebrow">{t(`cat.${product.category}`)}</span>
         <h1 className="modal__name">{product.name[lang]}</h1>
-        <span className="product__price">${product.price}</span>
+        <span className="product__price">{money(priceOf(product))}</span>
         <span className="gold-line" />
         <p className="philosophy__desc">{product.description[lang]}</p>
 

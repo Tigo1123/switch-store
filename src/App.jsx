@@ -6,16 +6,15 @@ import ProductPage from "./ProductPage";
 import ScrollToHash from "./ScrollToHash";
 import Footer from "./Footer";
 import CartDrawer from "./CartDrawer";
-import { WHATSAPP_NUMBER } from "./config";
 import { useSettings } from "./SettingsContext";
+import { COUNTRIES } from "./config";
 
-const CART_KEY = "switch-cart-v3";
+const CART_KEY = "switch-cart-v4";
 const CUSTOMER_KEY = "switch-customer";
 const EMPTY_CUSTOMER = { name: "", city: "", address: "" };
 
 export default function App() {
-  const { lang, country, t } = useSettings();
-
+  const { lang, country, t, money, priceOf } = useSettings();
   const [cart, setCart] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(CART_KEY));
@@ -70,13 +69,14 @@ export default function App() {
   }
 
   const count = cart.reduce((sum, i) => sum + i.qty, 0);
-  const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const total = cart.reduce((sum, i) => sum + priceOf(i) * i.qty, 0);
 
   function checkout() {
     if (cart.length === 0) return;
 
     const lines = cart.map(
-      (i) => `• ${i.name[lang]} (${i.size}) x${i.qty} = $${i.price * i.qty}`,
+      (i) =>
+        `• ${i.name[lang]} (${i.size}) x${i.qty} = ${money(priceOf(i) * i.qty)}`,
     );
 
     const details = [
@@ -90,17 +90,17 @@ export default function App() {
       t("order.hello") +
       "\n\n" +
       lines.join("\n") +
-      `\n\n${t("order.total")}: $${total}` +
+      `\n\n${t("order.total")}: ${money(total)}` +
       "\n\n" +
       details.join("\n");
 
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${COUNTRIES[country].whatsapp}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
+
     setCart([]);
     setCustomer(EMPTY_CUSTOMER);
-    setSent(true);
+    setCartOpen(false);
   }
-
   return (
     <>
       <Navbar cartCount={count} onCartClick={() => setCartOpen(true)} />

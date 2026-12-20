@@ -4,7 +4,7 @@ import { PRODUCTS, SIZES } from "./products";
 import { useSettings } from "./SettingsContext";
 
 function ProductCard({ product, onAdd }) {
-  const { lang, t } = useSettings();
+  const { lang, t, money, priceOf } = useSettings();
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState("M");
 
@@ -35,7 +35,7 @@ function ProductCard({ product, onAdd }) {
           <span className="eyebrow">{t(`cat.${product.category}`)}</span>
           <h3 className="product__name">{product.name[lang]}</h3>
         </div>
-        <span className="product__price">${product.price}</span>
+        <span className="product__price">{money(priceOf(product))}</span>
       </div>
 
       <div className="sizes">

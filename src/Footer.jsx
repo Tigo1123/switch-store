@@ -1,11 +1,11 @@
+import { COUNTRIES, INSTAGRAM_URL } from "./config";
+
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import { WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config";
 import { useSettings } from "./SettingsContext";
 
 export default function Footer() {
-  const { t } = useSettings();
-
+  const { t, country } = useSettings();
   return (
     <footer className="footer" id="contact">
       <div className="footer__brand">
@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="footer__col">
         <span className="eyebrow">{t("footer.contact")}</span>
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          href={`https://wa.me/${COUNTRIES[country].whatsapp}`}
           target="_blank"
           rel="noreferrer"
         >
