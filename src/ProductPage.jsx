@@ -13,7 +13,7 @@ export default function ProductPage({ onAdd }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (product) document.title = `${product.name[lang]} | Switch`;
+    if (product) document.title = `${product.name[lang]} | ${t("brand")}`;
     return () => {
       document.title = "Switch | Timeless style. Endless confidence.";
     };

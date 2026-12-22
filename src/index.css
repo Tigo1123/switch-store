@@ -7,6 +7,16 @@
   --silver: #f2f2f2;
   --grey: #9a9a9a;
   --line: rgba(255, 255, 255, 0.08);
+  /* يخفي لوحة السلة المقفلة مهما كانت باقي القواعد */
+  .drawer:not(.open) {
+    position: fixed !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .overlay:not(.open) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 
   --serif: "Cormorant Garamond", serif;
   --sans: "Jost", sans-serif;
@@ -1131,4 +1141,95 @@ a.product__image {
 .product__btn:disabled:hover {
   background: transparent;
   color: var(--gold);
+}
+.free-banner {
+  padding: 8px 18px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  color: var(--gold-light);
+  font-size: 14px;
+}
+.footer__hours {
+  color: var(--grey);
+  font-size: 13px;
+}
+/* ========== Cart drawer: fully hidden when closed ========== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: auto;
+  width: min(420px, 100%);
+  z-index: 50;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.35s ease,
+    visibility 0s 0.35s;
+}
+.drawer.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s ease;
+}
+
+[dir="rtl"] .drawer {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+}
+[dir="rtl"] .drawer.open {
+  transform: none;
+}
+.drawer.open {
+  animation: drawerIn 0.35s ease;
+}
+.overlay.open {
+  animation: overlayIn 0.3s ease;
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[dir="rtl"] .drawer.open {
+  animation-name: drawerInRtl;
+}
+@keyframes drawerInRtl {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
 }

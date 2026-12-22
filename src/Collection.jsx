@@ -82,6 +82,7 @@ export default function Collection({ onAdd }) {
         <span className="eyebrow">{t("col.eyebrow")}</span>
         <h2 className="philosophy__title">{t("col.title")}</h2>
         <span className="gold-line" />
+        <p className="free-banner">{t("delivery.freeNote")}</p>
       </div>
 
       <div className="filters">

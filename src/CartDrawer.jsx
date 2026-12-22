@@ -11,6 +11,7 @@ export default function CartDrawer({
   onChangeQty,
   onRemove,
   onCheckout,
+  sent,
 }) {
   const { lang, t, money, priceOf } = useSettings();
   const [showErrors, setShowErrors] = useState(false);
@@ -41,22 +42,25 @@ export default function CartDrawer({
   function fieldClass(field) {
     return `field ${showErrors && !customer[field].trim() ? "error" : ""}`;
   }
+  if (!open) return null;
 
   return (
     <>
-      <div className={`overlay ${open ? "open" : ""}`} onClick={onClose} />
+      <div className="overlay open" onClick={onClose} />
 
-      <aside className={`drawer ${open ? "open" : ""}`} aria-hidden={!open}>
+      <aside className={`drawer ${open ? "open" : ""}`}>
+        {" "}
         <div className="drawer__head">
           <h3 className="drawer__title">{t("cart.title")}</h3>
           <button onClick={onClose} aria-label={t("cart.close")}>
             ✕
           </button>
         </div>
-
         <div className="drawer__body">
           {items.length === 0 ? (
-            <p className="drawer__empty">{t("cart.empty")}</p>
+            <p className="drawer__empty">
+              {sent ? t("cart.sent") : t("cart.empty")}
+            </p>
           ) : (
             <>
               <ul className="drawer__list">
@@ -133,7 +137,6 @@ export default function CartDrawer({
             </>
           )}
         </div>
-
         <div className="drawer__foot">
           <div className="drawer__total">
             <span>{t("cart.total")}</span>

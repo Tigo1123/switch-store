@@ -22,7 +22,7 @@ export default function Navbar({ cartCount, onCartClick }) {
     <header className="navbar">
       <Link to="/#home" className="navbar__logo">
         <Logo size={44} />
-        <span className="gold-text">Switch</span>
+        <span className="gold-text">{t("brand")}</span>{" "}
       </Link>
 
       <ul className={`navbar__links ${menuOpen ? "open" : ""}`}>

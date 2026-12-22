@@ -69,7 +69,8 @@ export const PRODUCTS = [
     category: "Outerwear",
     badge: "new", // شارة "جديد"
 
-    price: { SD: 95000, EG: 2700 }, // منتج 6: جاكيت رياضي    image: "/images/cream-track-jacket.jpg",
+    price: { SD: 95000, EG: 2700 }, // منتج 6: جاكيت رياضي
+    image: "/images/cream-track-jacket.jpg",
     name: { en: "Track Jacket", ar: "جاكيت رياضي" },
     description: {
       en: "Cream track jacket with a black collar and patterned side panels.",

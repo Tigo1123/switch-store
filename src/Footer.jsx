@@ -10,11 +10,12 @@ export default function Footer() {
     <footer className="footer" id="contact">
       <div className="footer__brand">
         <Logo size={56} />
-        <span className="footer__name gold-text">Switch</span>
+        <span className="footer__name gold-text">{t("brand")}</span>{" "}
         <p className="footer__tag">{t("footer.tag")}</p>
       </div>
 
       <div className="footer__col">
+        <span className="footer__hours">{t("footer.hours")}</span>
         <span className="eyebrow">{t("footer.contact")}</span>
         <a
           href={`https://wa.me/${COUNTRIES[country].whatsapp}`}

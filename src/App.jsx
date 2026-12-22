@@ -99,7 +99,7 @@ export default function App() {
 
     setCart([]);
     setCustomer(EMPTY_CUSTOMER);
-    setCartOpen(false);
+    setSent(true);
   }
   return (
     <>
@@ -125,8 +125,8 @@ export default function App() {
         onChangeQty={changeQty}
         onRemove={removeItem}
         onCheckout={checkout}
+        sent={sent}
       />
-      <p className="drawer__empty">{sent ? t("cart.sent") : t("cart.empty")}</p>
     </>
   );
 }

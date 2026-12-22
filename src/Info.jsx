@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useSettings } from "./SettingsContext";
+import { DELIVERY } from "./config";
 
 // أرقام مؤقتة: قس قطعك الحقيقية وعدّلها
 const SIZE_TABLE = [
@@ -9,10 +10,10 @@ const SIZE_TABLE = [
   { size: "XXL", chest: 62, length: 74, sleeve: 65 },
 ];
 
-const TABS = ["size", "delivery", "returns"];
+const TABS = ["size", "delivery", "payment", "returns"];
 
 export default function Info() {
-  const { t, country } = useSettings();
+  const { t, lang, country, money } = useSettings();
   const [tab, setTab] = useState("size");
 
   return (
@@ -69,9 +70,39 @@ export default function Info() {
             <h3 className="info__sub">
               {t("delivery.to")} {t(`country.${country}`)}
             </h3>
-            <p className="philosophy__desc">{t(`delivery.${country}`)}</p>
-            <p className="philosophy__desc">{t("delivery.note")}</p>
+            <p className="philosophy__desc">
+              {t(country === "SD" ? "delivery.sd.note" : "delivery.eg.note")}
+            </p>
+
+            <div className="table-wrap">
+              <table className="size-table">
+                <thead>
+                  <tr>
+                    <th>{t("delivery.col.city")}</th>
+                    <th>{t("delivery.col.time")}</th>
+                    <th>{t("delivery.col.by")}</th>
+                    <th>{t("delivery.col.cost")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {DELIVERY[country].map((c) => (
+                    <tr key={c.id}>
+                      <td>{c.name[lang]}</td>
+                      <td>{c.time[lang]}</td>
+                      <td>{t(`delivery.${c.by}`)}</td>
+                      <td>{c.fee ? money(c.fee) : t("delivery.tbc")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="philosophy__desc">{t("delivery.freeNote")}</p>
           </>
+        )}
+
+        {tab === "payment" && (
+          <p className="philosophy__desc">{t(`pay.${country}`)}</p>
         )}
 
         {tab === "returns" && (

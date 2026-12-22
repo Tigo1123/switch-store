@@ -4,6 +4,7 @@ export const TEXT = {
     "nav.about": "About",
     "nav.collection": "Collection",
     "nav.contact": "Contact",
+    brand: "Switch",
 
     "hero.1.kicker": "Make your switch",
     "hero.1.title": "Switch",
@@ -44,6 +45,7 @@ export const TEXT = {
     "cart.total": "Total",
     "cart.order": "Order on WhatsApp",
     "cart.close": "Close",
+    "cart.sent": "Order sent! We'll contact you on WhatsApp soon.", // en
 
     "footer.tag": "Timeless style. Endless confidence.",
     "footer.contact": "Contact",
@@ -75,7 +77,6 @@ export const TEXT = {
     "info.title": "Size, delivery & returns",
     "info.tab.size": "Size guide",
     "info.tab.delivery": "Delivery",
-    "info.tab.returns": "Returns",
 
     "size.intro":
       "Garment measurements in centimetres. If you are between two sizes, choose the larger one.",
@@ -86,15 +87,33 @@ export const TEXT = {
     "size.link": "Size guide",
 
     "delivery.to": "Delivery to",
-    "delivery.SD":
-      "Orders inside your city usually arrive in 1–3 days, and other states in 3–7 days. We confirm the delivery fee with you on WhatsApp before sending.",
-    "delivery.EG":
-      "Cairo and Giza usually take 1–3 days, and other governorates 3–7 days. We confirm the delivery fee with you on WhatsApp before sending.",
-    "delivery.note":
-      "The payment method and the exact delivery time are confirmed with you on WhatsApp.",
-    "returns.title": "Exchange policy",
+
+    "info.tab.payment": "Payment",
+    "info.tab.returns": "Exchange & refund",
+
+    "delivery.col.city": "City",
+    "delivery.col.time": "Time",
+    "delivery.col.by": "Delivery by",
+    "delivery.col.cost": "Delivery cost",
+    "delivery.company": "Delivery company",
+    "delivery.own": "Our delivery person",
+    "delivery.tbc": "Confirmed on WhatsApp",
+    "delivery.sd.note":
+      "Your order is shipped from Egypt to Sudan by a delivery company. The company's price is confirmed with you on WhatsApp before sending.",
+    "delivery.eg.note":
+      "Inside Cairo and Giza, our own delivery person brings your order. Other cities are delivered by a delivery company.",
+    "delivery.freeNote": "Free delivery when you order 2 pieces or more.",
+
+    "pay.SD":
+      "Payment is made in advance, before we send your order. We send you the payment details on WhatsApp.",
+    "pay.EG":
+      "Payment is made in advance, before delivery, whether it comes with our delivery person or a delivery company. Cash is only possible if we meet face to face. We confirm everything with you on WhatsApp.",
+
+    "returns.title": "Exchange & refund",
     "returns.text":
-      "If the size doesn't fit, you can exchange it within 3 days of receiving your order, as long as the piece is unworn and the tags are still on. Message us on WhatsApp to arrange it.",
+      "You can exchange the piece or get your money back for it within 48 hours of receiving it, as long as it is unused and unworn. Delivery costs are paid by the customer. Message us on WhatsApp to arrange it.",
+
+    "footer.hours": "WhatsApp: 24 hours, 7 days a week",
     "badge.new": "New",
     "badge.soldout": "Sold out",
   },
@@ -104,9 +123,9 @@ export const TEXT = {
     "nav.about": "من نحن",
     "nav.collection": "المجموعة",
     "nav.contact": "تواصل معنا",
-
+    brand: "سويتش",
     "hero.1.kicker": "اصنع تغييرك",
-    "hero.1.title": "Switch",
+    "hero.1.title": "سويتش",
     "hero.1.line1": "أناقة لا تنتهي.",
     "hero.1.line2": "ثقة بلا حدود.",
     "hero.1.cta": "اكتشف المجموعة",
@@ -125,7 +144,7 @@ export const TEXT = {
     "phil.title1": "بسيط في التصميم.",
     "phil.title2": "عظيم في الأثر.",
     "phil.desc":
-      "Switch أكثر من مجرد أزياء. هو إعلان عن هويتك، صُمّم لمن يقودون بثقة.",
+      "سويتش أكثر من مجرد أزياء. هو إعلان عن هويتك، صُمّم لمن يقودون بثقة.",
     "phil.more": "اقرأ المزيد",
 
     "col.eyebrow": "المجموعة",
@@ -144,6 +163,7 @@ export const TEXT = {
     "cart.total": "المجموع",
     "cart.order": "اطلب عبر واتساب",
     "cart.close": "إغلاق",
+    "cart.sent": "تم إرسال طلبك! سنتواصل معك عبر واتساب قريباً.", // ar
 
     "footer.tag": "أناقة لا تنتهي. ثقة بلا حدود.",
     "footer.contact": "تواصل معنا",
@@ -152,7 +172,7 @@ export const TEXT = {
     "footer.instagram": "إنستغرام",
     "footer.rights": "جميع الحقوق محفوظة.",
 
-    "order.hello": "مرحباً Switch، أود أن أطلب:",
+    "order.hello": "مرحباً سويتش، أود أن أطلب:",
     "order.total": "المجموع",
     "form.title": "بيانات التوصيل",
     "form.name": "الاسم الكامل",
@@ -175,7 +195,6 @@ export const TEXT = {
     "info.title": "المقاسات والتوصيل والاستبدال",
     "info.tab.size": "دليل المقاسات",
     "info.tab.delivery": "التوصيل",
-    "info.tab.returns": "الاستبدال",
 
     "size.intro": "قياسات القطعة بالسنتيمتر. إذا كنت بين مقاسين، اختر الأكبر.",
     "size.col.size": "المقاس",
@@ -185,15 +204,32 @@ export const TEXT = {
     "size.link": "دليل المقاسات",
 
     "delivery.to": "التوصيل إلى",
-    "delivery.SD":
-      "الطلبات داخل مدينتك تصل عادةً خلال 1–3 أيام، والولايات الأخرى خلال 3–7 أيام. نؤكد معك تكلفة التوصيل في واتساب قبل الإرسال.",
-    "delivery.EG":
-      "القاهرة والجيزة عادةً خلال 1–3 أيام، والمحافظات الأخرى خلال 3–7 أيام. نؤكد معك تكلفة التوصيل في واتساب قبل الإرسال.",
-    "delivery.note":
-      "طريقة الدفع وموعد التوصيل بالضبط نتفق عليهما معك في واتساب.",
-    "returns.title": "سياسة الاستبدال",
+    "info.tab.payment": "الدفع",
+    "info.tab.returns": "الاستبدال والاسترجاع",
+
+    "delivery.col.city": "المدينة",
+    "delivery.col.time": "المدة",
+    "delivery.col.by": "التوصيل بواسطة",
+    "delivery.col.cost": "تكلفة التوصيل",
+    "delivery.company": "شركة توصيل",
+    "delivery.own": "مندوبنا",
+    "delivery.tbc": "نؤكدها في واتساب",
+    "delivery.sd.note":
+      "يُشحن طلبك من مصر إلى السودان عبر شركة توصيل. نؤكد معك سعر الشركة في واتساب قبل الإرسال.",
+    "delivery.eg.note":
+      "داخل القاهرة والجيزة يوصّل مندوبنا طلبك، وبقية المدن عبر شركة توصيل.",
+    "delivery.freeNote": "توصيل مجاني عند طلب قطعتين أو أكثر.",
+
+    "pay.SD": "الدفع مقدّماً قبل إرسال الطلب. نرسل لك بيانات الدفع في واتساب.",
+    "pay.EG":
+      "الدفع مقدّماً قبل التوصيل، سواء بمندوبنا أو بشركة توصيل. والكاش فقط عند اللقاء المباشر. نؤكد معك كل التفاصيل في واتساب.",
+
+    "returns.title": "الاستبدال والاسترجاع",
     "returns.text":
-      "إذا لم يناسبك المقاس، يمكنك استبداله خلال 3 أيام من استلام طلبك، بشرط أن تكون القطعة غير ملبوسة وعليها الملصقات. راسلنا على واتساب لترتيب ذلك.",
+      "يمكنك استبدال القطعة أو استرجاع ثمنها خلال 48 ساعة من الاستلام، بشرط أن تكون غير مستعملة وغير ملبوسة. وتكلفة التوصيل يتحملها الزبون. راسلنا على واتساب لترتيب ذلك.",
+
+    "footer.hours": "واتساب: 24 ساعة، 7 أيام في الأسبوع",
+
     "badge.new": "جديد",
     "badge.soldout": "نفد المخزون",
   },
