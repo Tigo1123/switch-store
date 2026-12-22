@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PRODUCTS, SIZES } from "./products";
+import Reveal from "./Reveal";
 import { useSettings } from "./SettingsContext";
 
 function ProductCard({ product, onAdd }) {
@@ -78,12 +79,12 @@ export default function Collection({ onAdd }) {
 
   return (
     <section className="collection" id="collection">
-      <div className="collection__head">
+      <Reveal className="collection__head">
         <span className="eyebrow">{t("col.eyebrow")}</span>
         <h2 className="philosophy__title">{t("col.title")}</h2>
         <span className="gold-line" />
-        <p className="free-banner">{t("delivery.freeNote")}</p>
-      </div>
+        <p className="col__sub">{t("col.sub")}</p>
+      </Reveal>
 
       <div className="filters">
         {CATEGORIES.map((c) => (
@@ -98,8 +99,10 @@ export default function Collection({ onAdd }) {
       </div>
 
       <div className="collection__grid">
-        {visible.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={onAdd} />
+        {visible.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 4) * 90}>
+            <ProductCard product={p} onAdd={onAdd} />
+          </Reveal>
         ))}
       </div>
     </section>

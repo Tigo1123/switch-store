@@ -1,14 +1,18 @@
 // الرقم بصيغة دولية، من غير + ولا مسافات
 // مثال سوداني: 249912345678
 
-export const INSTAGRAM_URL = "https://instagram.com/your_account";
+export const SOCIAL = {
+  instagram: "https://instagram.com/swit.ch249?fqnt=ZnRxY2RiY2wyMmZj",
+  tiktok: "https://www.tiktok.com/@switsh_brand?_r=1&_t=ZS-9CPM8GJxyaq",
+  facebook: "https://www.facebook.com/share/1G6e4XgRzD/",
+};
 
 export const COUNTRIES = {
   SD: {
     flag: "🇸🇩",
     currency: "SDG",
     label: { en: "SDG", ar: "ج.س" },
-    whatsapp: "249XXXXXXXXX", // رقمك الحقيقي، من غير + ولا مسافات
+    whatsapp: "249929915760", // رقمك الحقيقي، من غير + ولا مسافات
   },
   EG: {
     flag: "🇪🇬",
