@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import CartDrawer from "./CartDrawer";
+import CountryPicker from "./CountryPicker";
 import Footer from "./Footer";
 import Home from "./Home";
 import Navbar from "./Navbar";
@@ -18,7 +19,8 @@ import { useProducts } from "./ProductsContext";
 import { useSettings } from "./SettingsContext";
 
 export default function Store() {
-  const { lang, country, t, money, priceOf, sizeName } = useSettings();
+  const { lang, country, countryChosen, t, money, priceOf, sizeName } =
+    useSettings();
   const { products, loading, error } = useProducts();
   const [cart, setCart] = useState(loadCart);
 
@@ -165,6 +167,8 @@ export default function Store() {
         onCheckout={checkout}
         sent={sent}
       />
+
+      {!countryChosen && <CountryPicker />}
     </>
   );
 }

@@ -12,18 +12,38 @@ function load(key, fallback) {
   }
 }
 
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage not available */
+  }
+}
+
 export function SettingsProvider({ children }) {
   const [lang, setLang] = useState(() => load("switch-lang", "ar"));
-  const [country, setCountry] = useState(() => load("switch-country", "SD"));
+  const [country, setCountryState] = useState(() =>
+    load("switch-country", "SD"),
+  );
+  // "switch-country" يُحفظ حتى بدون اختيار، لذلك نحفظ الاختيار الحقيقي وحده
+  const [countryChosen, setCountryChosen] = useState(
+    () => load("switch-country-chosen", "") === "yes",
+  );
+
+  function setCountry(next) {
+    setCountryState(next);
+    setCountryChosen(true);
+    save("switch-country-chosen", "yes");
+  }
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("switch-lang", lang);
+    save("switch-lang", lang);
   }, [lang]);
 
   useEffect(() => {
-    localStorage.setItem("switch-country", country);
+    save("switch-country", country);
   }, [country]);
 
   const t = (key) => TEXT[lang][key] ?? key;
@@ -49,6 +69,7 @@ export function SettingsProvider({ children }) {
         setLang,
         country,
         setCountry,
+        countryChosen,
         t,
         money,
         priceOf,
