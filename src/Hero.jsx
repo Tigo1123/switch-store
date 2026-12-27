@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Arrow from "./Arrow";
-import { PRODUCTS } from "./products";
+import { useProducts } from "./ProductsContext";
 import { useSettings } from "./SettingsContext";
 
 const SLIDES = [
@@ -12,9 +12,13 @@ const SLIDES = [
 
 export default function Hero() {
   const { lang, t } = useSettings();
+  const { products } = useProducts();
   const [current, setCurrent] = useState(0);
+
   const slide = SLIDES[current];
-  const product = PRODUCTS.find((p) => p.id === slide.productId);
+  const product =
+    products.find((p) => p.id === slide.productId) ||
+    products[current % Math.max(products.length, 1)];
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -49,13 +53,15 @@ export default function Hero() {
           </a>
         </div>
 
-        <Link
-          to={`/product/${product.id}`}
-          className="hero__poster"
-          aria-label={product.name[lang]}
-        >
-          <img src={product.image} alt={product.name[lang]} />
-        </Link>
+        {product?.image && (
+          <Link
+            to={`/product/${product.id}`}
+            className="hero__poster"
+            aria-label={product.name[lang]}
+          >
+            <img src={product.image} alt={product.name[lang]} />
+          </Link>
+        )}
       </div>
 
       <div className="hero__dots">

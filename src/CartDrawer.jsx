@@ -3,18 +3,23 @@ import { useSettings } from "./SettingsContext";
 
 export default function CartDrawer({
   open,
-  items,
+  lines,
+  loading,
+  error,
   total,
   customer,
   onCustomerChange,
   onClose,
-  onChangeQty,
+  onSetQty,
   onRemove,
   onCheckout,
   sent,
 }) {
-  const { lang, t, money, priceOf } = useSettings();
+  const { lang, t, money, priceOf, sizeName } = useSettings();
   const [showErrors, setShowErrors] = useState(false);
+
+  const ready = !loading && !error;
+  const hasUnavailable = ready && lines.some((l) => !l.available);
 
   const missing =
     !customer.name.trim() || !customer.city.trim() || !customer.address.trim();
@@ -57,44 +62,84 @@ export default function CartDrawer({
           </button>
         </div>
         <div className="drawer__body">
-          {items.length === 0 ? (
+          {lines.length === 0 ? (
             <p className="drawer__empty">
               {sent ? t("cart.sent") : t("cart.empty")}
+            </p>
+          ) : !ready ? (
+            <p className="drawer__empty">
+              {t(loading ? "loading" : "error.load")}
             </p>
           ) : (
             <>
               <ul className="drawer__list">
-                {items.map((item) => (
-                  <li key={item.key} className="cart-item">
-                    <img
-                      className="cart-item__swatch"
-                      src={item.image}
-                      alt={item.name[lang]}
-                    />
+                {lines.map((line) => (
+                  <li
+                    key={line.key}
+                    className={`cart-item ${line.available ? "" : "unavailable"}`}
+                  >
+                    {line.product?.image ? (
+                      <img
+                        className="cart-item__swatch"
+                        src={line.product.image}
+                        alt={line.product.name[lang]}
+                      />
+                    ) : (
+                      <span className="cart-item__swatch" />
+                    )}
 
                     <div className="cart-item__info">
-                      <span className="cart-item__name">{item.name[lang]}</span>
+                      <span className="cart-item__name">
+                        {line.product
+                          ? line.product.name[lang]
+                          : t("cart.unknown")}
+                      </span>
                       <span className="cart-item__size">
-                        {t("cart.size")}: {item.size}
+                        {t("cart.size")}: {sizeName(line.size)}
                       </span>
-                      <span className="cart-item__price">
-                        {money(priceOf(item))}
-                      </span>
+                      {line.color && (
+                        <span className="cart-item__size">
+                          {t("cart.color")}: {line.color[lang] || line.color.en}
+                        </span>
+                      )}
 
-                      <div className="qty">
-                        <button onClick={() => onChangeQty(item.key, -1)}>
-                          −
-                        </button>
-                        <span>{item.qty}</span>
-                        <button onClick={() => onChangeQty(item.key, 1)}>
-                          +
-                        </button>
-                      </div>
+                      {line.available ? (
+                        <>
+                          <span className="cart-item__price">
+                            {money(priceOf(line.product))}
+                          </span>
+                          <div className="qty">
+                            <button
+                              onClick={() => onSetQty(line.key, line.qty - 1)}
+                              aria-label={t("cart.less")}
+                            >
+                              −
+                            </button>
+                            <span>{line.qty}</span>
+                            <button
+                              onClick={() => onSetQty(line.key, line.qty + 1)}
+                              disabled={!line.canAddMore}
+                              aria-label={t("cart.more")}
+                            >
+                              +
+                            </button>
+                          </div>
+                          {!line.canAddMore && (
+                            <span className="cart-item__size">
+                              {t("cart.max")}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span className="form__error">
+                          {t("cart.unavailable")}
+                        </span>
+                      )}
                     </div>
 
                     <button
                       className="cart-item__remove"
-                      onClick={() => onRemove(item.key)}
+                      onClick={() => onRemove(line.key)}
                     >
                       {t("cart.remove")}
                     </button>
@@ -138,13 +183,18 @@ export default function CartDrawer({
           )}
         </div>
         <div className="drawer__foot">
+          {hasUnavailable && (
+            <p className="form__error drawer__note">
+              {t("cart.removeUnavailable")}
+            </p>
+          )}
           <div className="drawer__total">
             <span>{t("cart.total")}</span>
             <span className="gold-text">{money(total)}</span>
           </div>
           <button
             className="product__btn drawer__checkout"
-            disabled={items.length === 0}
+            disabled={lines.length === 0 || !ready || hasUnavailable}
             onClick={handleOrder}
           >
             {t("cart.order")}

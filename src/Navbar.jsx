@@ -66,8 +66,8 @@ export default function Navbar({ cartCount, onCartClick }) {
         </button>
 
         <button
-          className="navbar__burger"
-          aria-label="Menu"
+          className={`navbar__burger ${menuOpen ? "open" : ""}`}
+          aria-label={t("nav.menu")}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >

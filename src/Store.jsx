@@ -1,0 +1,147 @@
+import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import CartDrawer from "./CartDrawer";
+import Footer from "./Footer";
+import Home from "./Home";
+import Navbar from "./Navbar";
+import ProductPage from "./ProductPage";
+import ScrollToHash from "./ScrollToHash";
+import { lineKey, loadCart, resolveCart, saveCart } from "./cart";
+import { COUNTRIES } from "./config";
+import { useProducts } from "./ProductsContext";
+import { useSettings } from "./SettingsContext";
+
+const CUSTOMER_KEY = "switch-customer";
+const EMPTY_CUSTOMER = { name: "", city: "", address: "" };
+
+export default function Store() {
+  const { lang, country, t, money, priceOf, sizeName } = useSettings();
+  const { products, loading, error } = useProducts();
+  const [cart, setCart] = useState(loadCart);
+
+  const [customer, setCustomer] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY));
+      return { ...EMPTY_CUSTOMER, ...(saved || {}) };
+    } catch {
+      return EMPTY_CUSTOMER;
+    }
+  });
+
+  const [cartOpen, setCartOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    saveCart(cart);
+  }, [cart]);
+
+  useEffect(() => {
+    localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+  }, [customer]);
+
+  const ready = !loading && !error;
+  const lines = resolveCart(cart, products);
+  const orderLines = lines.filter((l) => l.available);
+  const count = (ready ? orderLines : cart).reduce((sum, i) => sum + i.qty, 0);
+  const total = orderLines.reduce(
+    (sum, l) => sum + priceOf(l.product) * l.qty,
+    0,
+  );
+
+  function setQty(key, qty) {
+    setCart((prev) =>
+      prev
+        .map((i) => (lineKey(i.id, i.size, i.color) === key ? { ...i, qty } : i))
+        .filter((i) => i.qty > 0),
+    );
+  }
+
+  function removeItem(key) {
+    setCart((prev) =>
+      prev.filter((i) => lineKey(i.id, i.size, i.color) !== key),
+    );
+  }
+
+  // يرجع false إذا وصلت الكمية إلى حد المخزون
+  function addToCart(product, size, color) {
+    const inCart = orderLines
+      .filter((l) => l.id === product.id && l.size === size)
+      .reduce((sum, l) => sum + l.qty, 0);
+    if (product.soldOut || inCart >= (product.stock[size] || 0)) return false;
+
+    setSent(false);
+    const key = lineKey(product.id, size, color);
+    const line = lines.find((l) => l.key === key);
+    if (line) setQty(key, line.qty + 1);
+    else setCart((prev) => [...prev, { id: product.id, size, color, qty: 1 }]);
+    return true;
+  }
+
+  function checkout() {
+    if (!ready || orderLines.length === 0) return;
+
+    const items = orderLines.map((l) => {
+      const options = [sizeName(l.size)];
+      if (l.color) options.push(l.color[lang] || l.color.en || l.color.ar);
+      return `• ${l.product.name[lang]} (${options.join(" - ")}) x${l.qty} = ${money(priceOf(l.product) * l.qty)}`;
+    });
+
+    const details = [
+      `${t("order.name")}: ${customer.name.trim()}`,
+      `${t("order.country")}: ${t(`country.${country}`)}`,
+      `${t("order.city")}: ${customer.city.trim()}`,
+      `${t("order.address")}: ${customer.address.trim()}`,
+    ];
+
+    const message =
+      t("order.hello") +
+      "\n\n" +
+      items.join("\n") +
+      `\n\n${t("order.total")}: ${money(total)}` +
+      "\n\n" +
+      details.join("\n");
+
+    const url = `https://wa.me/${COUNTRIES[country].whatsapp}?text=${encodeURIComponent(message)}`;
+
+    // إذا منع المتصفح النافذة الجديدة: نفتح واتساب هنا ونترك السلة كما هي
+    if (!window.open(url, "_blank")) {
+      window.location.assign(url);
+      return;
+    }
+
+    setCart([]);
+    setCustomer(EMPTY_CUSTOMER);
+    setSent(true);
+  }
+
+  return (
+    <>
+      <Navbar cartCount={count} onCartClick={() => setCartOpen(true)} />
+      <ScrollToHash />
+      <Routes>
+        <Route path="/" element={<Home onAdd={addToCart} />} />
+        <Route
+          path="/product/:id"
+          element={<ProductPage onAdd={addToCart} />}
+        />
+        <Route path="*" element={<Home onAdd={addToCart} />} />
+      </Routes>
+      <Footer />
+
+      <CartDrawer
+        open={cartOpen}
+        lines={lines}
+        loading={loading}
+        error={error}
+        total={total}
+        customer={customer}
+        onCustomerChange={setCustomer}
+        onClose={() => setCartOpen(false)}
+        onSetQty={setQty}
+        onRemove={removeItem}
+        onCheckout={checkout}
+        sent={sent}
+      />
+    </>
+  );
+}

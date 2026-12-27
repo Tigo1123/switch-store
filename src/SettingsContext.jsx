@@ -27,14 +27,35 @@ export function SettingsProvider({ children }) {
   }, [country]);
 
   const t = (key) => TEXT[lang][key] ?? key;
-  const money = (amount) =>
-    `${new Intl.NumberFormat("en-US").format(amount)} ${COUNTRIES[country].label[lang]}`;
+  const money = (amount, inCountry = country) =>
+    `${new Intl.NumberFormat("en-US").format(amount)} ${COUNTRIES[inCountry].label[lang]}`;
 
-  const priceOf = (product) => product.price[country];
+  const fullPriceOf = (product) => product.price[country];
+  const priceOf = (product) =>
+    product.discount > 0
+      ? Math.round((product.price[country] * (100 - product.discount)) / 100)
+      : product.price[country];
+
+  // إذا لم توجد ترجمة للفئة نعرض اسمها كما هو
+  const catName = (category) => TEXT[lang][`cat.${category}`] ?? category;
+  // الرمزان الخفيان يمنعان انعكاس مقاس مثل 2-3 داخل نص عربي (وفي رسالة واتساب)
+  const sizeName = (size) =>
+    size === "ONE" ? t("size.one") : `\u2066${size}\u2069`;
 
   return (
     <SettingsContext.Provider
-      value={{ lang, setLang, country, setCountry, t, money, priceOf }}
+      value={{
+        lang,
+        setLang,
+        country,
+        setCountry,
+        t,
+        money,
+        priceOf,
+        fullPriceOf,
+        catName,
+        sizeName,
+      }}
     >
       {" "}
       {children}
@@ -42,6 +63,7 @@ export function SettingsProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSettings() {
   return useContext(SettingsContext);
 }

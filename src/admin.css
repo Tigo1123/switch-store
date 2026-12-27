@@ -1,0 +1,338 @@
+.admin {
+  min-height: 100vh;
+}
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--black-soft);
+  border-bottom: 1px solid var(--line);
+}
+.admin-bar__brand,
+.admin-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-bar__brand {
+  font-family: var(--serif);
+  font-size: 24px;
+}
+.admin-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.admin-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 30px;
+}
+.admin-muted {
+  color: var(--grey);
+  font-size: 14px;
+}
+.admin-error,
+.admin-notice {
+  padding: 12px 14px;
+  border: 1px solid #c0564b;
+  background: #2a1512;
+  color: #f0a79d;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.admin-notice {
+  border-color: var(--gold);
+  background: #1d1910;
+  color: var(--gold-light);
+}
+/* 16px تمنع آيفون من تكبير الصفحة عند الكتابة */
+.admin .field {
+  font-size: 16px;
+  min-width: 0;
+}
+.admin select.field {
+  background: var(--black-soft);
+}
+.admin .field:focus-visible,
+.admin button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.admin .product__btn {
+  padding: 12px 20px;
+}
+
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 400px;
+  margin: 6vh auto 0;
+  padding: 28px 24px;
+  background: var(--black-soft);
+  border: 1px solid var(--line);
+}
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.admin-field > span {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+/* القائمة */
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.admin-tools {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-list {
+  list-style: none;
+}
+.admin-item {
+  display: grid;
+  grid-template-columns: 84px 1fr 220px;
+  gap: 18px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.admin-item__img {
+  width: 84px;
+  height: 112px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.admin-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.admin-item__name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+}
+.admin-item__price {
+  color: var(--gold-light);
+  font-size: 15px;
+}
+.admin-stock,
+.admin-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.admin-stock .zero {
+  color: #e08b80;
+}
+.admin-tags em {
+  padding: 1px 8px;
+  border: 1px solid var(--grey);
+  color: var(--silver);
+  font-style: normal;
+}
+.admin-tags .gold {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.admin-item__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admin-item__actions button,
+.admin-small,
+.admin-x {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+}
+.admin-item__actions button:hover,
+.admin-small:hover,
+.admin-x:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.admin-item__actions button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+.admin-item__actions .danger {
+  border-color: #7a3a33;
+  color: #f0a79d;
+}
+
+/* النموذج */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.admin-form .admin-head {
+  margin: 0;
+}
+.admin-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+.admin-group legend {
+  padding: 0 8px;
+  color: var(--gold);
+}
+.admin-group > .admin-small {
+  align-self: flex-start;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.admin-row--fields {
+  flex-wrap: nowrap;
+}
+.admin-x {
+  flex: 0 0 44px;
+}
+.admin-color {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  padding: 3px;
+  background: none;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.admin-photo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-photo > img,
+.admin-photo > span {
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.admin-photo__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.admin-photo__btn input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.admin-photo__btn:focus-within {
+  outline: 2px solid var(--gold);
+}
+.admin-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.admin-switch input {
+  position: relative;
+  flex-shrink: 0;
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  border: 1px solid var(--grey);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.admin-switch input::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--grey);
+  transition: inset-inline-start 0.2s;
+}
+.admin-switch input:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.admin-switch input:checked::before {
+  inset-inline-start: 23px;
+  background: var(--black);
+}
+.admin-switch input:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+.admin-save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  background: var(--black);
+  border-top: 1px solid var(--line);
+}
+.admin-save .product__btn {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .admin-bar {
+    padding: 10px 14px;
+  }
+  .admin-main {
+    padding: 20px 14px 48px;
+  }
+  .admin-item {
+    grid-template-columns: 84px 1fr;
+    gap: 12px 14px;
+  }
+  .admin-item__actions {
+    grid-column: 1 / -1;
+  }
+  .admin-grid,
+  .admin-tools {
+    grid-template-columns: 1fr;
+  }
+}

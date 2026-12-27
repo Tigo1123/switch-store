@@ -1,80 +1,100 @@
 export const SIZES = ["M", "L", "XL", "XXL"];
 
-export const PRODUCTS = [
-  {
-    id: 1,
-    badge: "new", // شارة "جديد"
+// الأقسام الأربعة، بنفس القيم المسموحة في قاعدة البيانات
+export const SECTIONS = ["men", "women", "kids", "makeup"];
 
-    category: "Sweatshirts",
-    price: { SD: 115000, EG: 500 }, // منتج 1: سويتشيرت
-    image: "/images/black-quarter-zip.jpg",
-    name: { en: "Quarter-Zip Sweatshirt", ar: "سويتشيرت بسحّاب نصفي" },
-    description: {
-      en: "Soft black sweatshirt with a quarter-zip collar and ribbed cuffs. Easy everyday layering.",
-      ar: "سويتشيرت أسود ناعم بياقة بسحّاب نصفي وأساور مضلّعة. مناسب للارتداء اليومي.",
-    },
-  },
-  {
-    id: 2,
-    category: "Outerwear",
-    price: { SD: 150000, EG: 650 }, // منتج 2: جاكيت عنابي
-    image: "/images/burgundy-leather-jacket.jpg",
-    name: { en: "Burgundy Leather Jacket", ar: "جاكيت جلد عنابي" },
-    description: {
-      en: "Bomber-style jacket in deep burgundy with a front zip, side pockets and elastic cuffs.",
-      ar: "جاكيت بومبر بلون عنابي غامق، بسحّاب أمامي وجيوب جانبية وأساور مطاطية.",
-    },
-  },
-  {
-    id: 3,
-    category: "Outerwear",
-    badge: "new", // شارة "جديد"
+// الفئات المقترحة لكل قسم. اسم كل فئة موجود في translations.js باسم cat.X
+export const CATEGORIES = {
+  men: [
+    "Sweatshirts",
+    "Hoodies",
+    "Outerwear",
+    "Shirts",
+    "TShirts",
+    "Pants",
+    "Shoes",
+    "Accessories",
+  ],
+  women: [
+    "Dresses",
+    "Abayas",
+    "Tops",
+    "Skirts",
+    "Pants",
+    "Sweatshirts",
+    "Hoodies",
+    "Outerwear",
+    "Shoes",
+    "Bags",
+    "Accessories",
+  ],
+  kids: [
+    "Sets",
+    "TShirts",
+    "Pants",
+    "Dresses",
+    "Sweatshirts",
+    "Hoodies",
+    "Outerwear",
+    "Shoes",
+    "Accessories",
+  ],
+  makeup: ["Face", "Eyes", "Lips", "Skincare", "Perfume", "Tools"],
+};
 
-    price: { SD: 150000, EG: 650 }, // منتج 3: جاكيت أسود
-    image: "/images/black-leather-jacket.jpg",
-    name: { en: "Black Leather Jacket", ar: "جاكيت جلد أسود" },
-    description: {
-      en: "Classic black bomber-style jacket with a collar, front zip and elastic cuffs.",
-      ar: "جاكيت بومبر أسود كلاسيكي بياقة وسحّاب أمامي وأساور مطاطية.",
-    },
-  },
-  {
-    id: 4,
-    category: "Outerwear",
-    soldOut: true, // شارة "نفد المخزون"
-
-    price: { SD: 150000, EG: 650 }, // منتج 4: جاكيت بني
-    image: "/images/tan-leather-jacket.jpg",
-    name: { en: "Tan Leather Jacket", ar: "جاكيت جلد بني فاتح" },
-    description: {
-      en: "Warm tan bomber-style jacket with a collar, front zip and elastic cuffs.",
-      ar: "جاكيت بومبر بلون بني دافئ بياقة وسحّاب أمامي وأساور مطاطية.",
-    },
-  },
-  {
-    id: 5,
-    category: "Hoodies",
-    soldOut: true, // شارة "نفد المخزون"
-
-    price: { SD: 115000, EG: 500 }, // منتج 5: هودي
-    image: "/images/beige-zip-hoodie.jpg",
-    name: { en: "Zip Hoodie", ar: "هودي بسحّاب" },
-    description: {
-      en: "Beige zip-up hoodie with drawstrings, front pockets and ribbed cuffs.",
-      ar: "هودي بيج بسحّاب وغطاء رأس وجيوب أمامية وأساور مضلّعة.",
-    },
-  },
-  {
-    id: 6,
-    category: "Outerwear",
-    badge: "new", // شارة "جديد"
-
-    price: { SD: 160000, EG: 700 }, // منتج 6: جاكيت رياضي
-    image: "/images/cream-track-jacket.jpg",
-    name: { en: "Track Jacket", ar: "جاكيت رياضي" },
-    description: {
-      en: "Cream track jacket with a black collar and patterned side panels.",
-      ar: "جاكيت رياضي كريمي بياقة سوداء وأشرطة جانبية منقوشة.",
-    },
-  },
+const SIZE_ORDER = [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "2XL",
+  "XXXL",
+  "3XL",
+  "4XL",
+  "5XL",
 ];
+
+// قاعدة البيانات لا تحفظ ترتيب المقاسات، فنرتبها هنا: حروف ثم أرقام ثم الباقي
+export function sortSizes(sizes) {
+  const rank = (size) => {
+    const known = SIZE_ORDER.indexOf(size);
+    if (known >= 0) return known;
+    const number = parseFloat(size);
+    return Number.isNaN(number) ? 10000 : 100 + number;
+  };
+  return [...sizes].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+}
+
+// كل الكميات صفر (أو لا توجد مقاسات)
+export function isStockEmpty(stock) {
+  return Object.values(stock || {}).every((n) => !(Number(n) > 0));
+}
+
+// الاسم الثابت للون، نحفظه في السلة
+export const colorKey = (color) => color.en || color.ar;
+
+// يحوّل صفاً من قاعدة البيانات إلى الشكل الذي تستعمله مكونات الموقع
+export function fromRow(row) {
+  const stock = {};
+  for (const size of Object.keys(row.stock || {})) {
+    stock[size] = Math.max(0, Math.floor(Number(row.stock[size]) || 0));
+  }
+  return {
+    id: row.id,
+    name: { ar: row.name_ar, en: row.name_en },
+    description: { ar: row.description_ar, en: row.description_en },
+    quality: { ar: row.quality_ar, en: row.quality_en },
+    category: row.category,
+    section: row.section,
+    price: { SD: Number(row.price_sd), EG: Number(row.price_eg) },
+    discount: Number(row.discount_percent) || 0,
+    image: row.image,
+    colors: row.colors || [],
+    stock,
+    sizes: sortSizes(Object.keys(stock)),
+    badge: row.is_new ? "new" : undefined,
+    soldOut: Boolean(row.sold_out) || isStockEmpty(stock),
+  };
+}
