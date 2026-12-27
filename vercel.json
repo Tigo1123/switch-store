@@ -1,3 +1,13 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "functions": {
+    "api/product.js": { "includeFiles": "dist/index.html" },
+    "api/preview.js": {
+      "includeFiles": "{public/images/**,api/_share/brand.png}"
+    }
+  },
+  "rewrites": [
+    { "source": "/product/:id", "destination": "/api/product?id=:id" },
+    { "source": "/preview/:file", "destination": "/api/preview?file=:file" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

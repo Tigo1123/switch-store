@@ -14,7 +14,7 @@ function ProductDetails({ product, onAdd }) {
   useEffect(() => {
     document.title = `${product.name[lang]} | ${t("brand")}`;
     return () => {
-      document.title = "Switch | Timeless style. Endless confidence.";
+      document.title = "سويتش | Switch";
     };
   }, [product, lang, t]);
 
