@@ -8,25 +8,29 @@ import ProductPage from "./ProductPage";
 import ScrollToHash from "./ScrollToHash";
 import { lineKey, loadCart, resolveCart, saveCart } from "./cart";
 import { COUNTRIES } from "./config";
+import {
+  emptyCustomer,
+  getDelivery,
+  loadCustomer,
+  saveCustomer,
+} from "./delivery";
 import { useProducts } from "./ProductsContext";
 import { useSettings } from "./SettingsContext";
-
-const CUSTOMER_KEY = "switch-customer";
-const EMPTY_CUSTOMER = { name: "", city: "", address: "" };
 
 export default function Store() {
   const { lang, country, t, money, priceOf, sizeName } = useSettings();
   const { products, loading, error } = useProducts();
   const [cart, setCart] = useState(loadCart);
 
-  const [customer, setCustomer] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CUSTOMER_KEY));
-      return { ...EMPTY_CUSTOMER, ...(saved || {}) };
-    } catch {
-      return EMPTY_CUSTOMER;
-    }
-  });
+  const [customer, setCustomer] = useState(() => loadCustomer(country));
+  // تغيّرت الدولة: المدينة القديمة لا تتبعها، فنمسحها ونترك الاسم والعنوان
+  if (customer.country !== country) {
+    setCustomer({
+      ...emptyCustomer(country),
+      name: customer.name,
+      address: customer.address,
+    });
+  }
 
   const [cartOpen, setCartOpen] = useState(false);
   const [sent, setSent] = useState(false);
@@ -36,17 +40,19 @@ export default function Store() {
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+    saveCustomer(customer);
   }, [customer]);
 
   const ready = !loading && !error;
   const lines = resolveCart(cart, products);
   const orderLines = lines.filter((l) => l.available);
   const count = (ready ? orderLines : cart).reduce((sum, i) => sum + i.qty, 0);
-  const total = orderLines.reduce(
+  const subtotal = orderLines.reduce(
     (sum, l) => sum + priceOf(l.product) * l.qty,
     0,
   );
+  const delivery = getDelivery(customer, count);
+  const total = subtotal + delivery.fee;
 
   function setQty(key, qty) {
     setCart((prev) =>
@@ -86,10 +92,24 @@ export default function Store() {
       return `• ${l.product.name[lang]} (${options.join(" - ")}) x${l.qty} = ${money(priceOf(l.product) * l.qty)}`;
     });
 
+    const deliveryText =
+      delivery.status === "fee"
+        ? money(delivery.fee)
+        : t(`delivery.${delivery.status}`);
+    const notIncluded = delivery.feeKnown ? "" : ` (${t("cart.notIncluded")})`;
+
+    const summary = [
+      `${t("cart.subtotal")}: ${money(subtotal)}`,
+      `${t("cart.delivery")}: ${deliveryText}`,
+      delivery.time && `${t("cart.deliveryTime")}: ${delivery.time[lang]}`,
+      `${t("order.total")}: ${money(total)}${notIncluded}`,
+    ].filter(Boolean);
+
+    const city = delivery.cityName?.[lang] ?? customer.otherCity.trim();
     const details = [
       `${t("order.name")}: ${customer.name.trim()}`,
       `${t("order.country")}: ${t(`country.${country}`)}`,
-      `${t("order.city")}: ${customer.city.trim()}`,
+      `${t("order.city")}: ${city}`,
       `${t("order.address")}: ${customer.address.trim()}`,
     ];
 
@@ -97,7 +117,8 @@ export default function Store() {
       t("order.hello") +
       "\n\n" +
       items.join("\n") +
-      `\n\n${t("order.total")}: ${money(total)}` +
+      "\n\n" +
+      summary.join("\n") +
       "\n\n" +
       details.join("\n");
 
@@ -110,7 +131,7 @@ export default function Store() {
     }
 
     setCart([]);
-    setCustomer(EMPTY_CUSTOMER);
+    setCustomer(emptyCustomer(country));
     setSent(true);
   }
 
@@ -133,6 +154,8 @@ export default function Store() {
         lines={lines}
         loading={loading}
         error={error}
+        subtotal={subtotal}
+        delivery={delivery}
         total={total}
         customer={customer}
         onCustomerChange={setCustomer}
